@@ -64,9 +64,9 @@ bt-event-discover { order: 0; }
 @media (max-width: 900px) { .EventDiscover { grid-template-columns: repeat(2, minmax(0, 1fr)); } main::after { font-size: 44px; } }
 @media (max-width: 600px) { .EventDiscover { grid-template-columns: 1fr; } main::after { font-size: 36px; top: 70px; } main::before { height: 250px; } }
 
-.list-item-product { margin: 0 !important; display: block; }
+.list-item-product { margin: 0 !important; display: flex !important; min-width: 0; }
 .product-item {
-  position: relative; display: block !important; min-height: 100%; padding: 0 !important;
+  position: relative; display: block !important; flex: 1 1 auto; width: 100%; min-width: 0; min-height: 100%; padding: 0 !important;
   background: #fff !important; border: 1px solid var(--line); border-radius: 14px !important; overflow: hidden;
   box-shadow: 0 1px 2px rgba(20,40,70,.08) !important;
   transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
@@ -103,7 +103,7 @@ bt-event-discover { order: 0; }
 .bt-date-badge__day { font: 700 24px/1.1 Oswald, sans-serif !important; color: var(--ink) !important; padding: 2px 0 4px !important; }
 .product-item__detailText { display: flex !important; flex-direction: column; gap: 4px; width: 100% !important; max-width: none !important; min-width: 0; }
 .product-item__link { display: block; text-decoration: none; height: auto !important; }
-.product-item__name { height: auto !important; max-height: none !important; margin: 4px 0 2px !important; font: 700 15.5px/1.25 Roboto, sans-serif !important; color: var(--ink) !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3 !important; overflow: hidden !important; transition: color .2s; }
+.product-item__name { height: auto !important; max-height: none !important; margin: 4px 0 2px !important; font: 700 15.5px/1.25 Roboto, sans-serif !important; color: var(--ink) !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3 !important; overflow: hidden !important; overflow-wrap: anywhere; hyphens: auto; min-height: 2.5em; transition: color .2s; }
 .product-item:hover .product-item__name { color: var(--navy) !important; }
 .product-item__whenAndWhere { margin: 0 !important; height: auto !important; font: 400 12.5px/1.6 Roboto, sans-serif !important; color: var(--muted) !important; }
 .product-item__whenAndWhere .product-item__separator { display: none; }
@@ -111,6 +111,7 @@ bt-event-discover { order: 0; }
 .product-item__dateTime::before { content: "\1F552\00A0"; font-size: 11px; filter: grayscale(1) opacity(.7); }
 .product-item__venue::before { content: "\1F4CD\00A0"; font-size: 11px; filter: grayscale(1) opacity(.7); }
 .product-item__dateTime, .product-item__venue { color: var(--muted) !important; }
+.product-item__venue { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 
 /* footer call to action */
 .product-item::after {
