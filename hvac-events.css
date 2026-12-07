@@ -1,0 +1,146 @@
+/* ==========================================================================
+   HVAC Distributors | Blackthorn event site theme  (v2)
+   Deploy: Salesforce > Event Group "HVAC Events" > Custom CSS Url (public https link to this file)
+   Mirrors hvacdist.com/r/airflow-events-beta: navy hero, Oswald headings, banner-topped cards,
+   pill buttons. Motion is CSS-only and switches off for prefers-reduced-motion.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+  --navy: #004987; --navy-deep: #00305a; --navy-ink: #0b2540; --sky: #8cc3ee;
+  --ink: #1c2635; --muted: #5a6677; --line: #dbe3ec; --bg: #f3f5f8;
+  --ease: cubic-bezier(.22,.8,.24,1);
+}
+html { scroll-behavior: smooth; }
+body, app-root { background: var(--bg) !important; font-family: Roboto, "Helvetica Neue", sans-serif !important; -webkit-font-smoothing: antialiased; }
+
+/* ---------- Top bar: white HVAC logo on deep navy ---------- */
+.appbar { background: var(--navy-deep) !important; box-shadow: 0 2px 14px rgba(0,20,45,.35) !important; position: sticky; top: 0; z-index: 50; }
+.appbar .group-name, .appbar .group-name * { font-size: 0 !important; line-height: 0 !important; }
+.appbar .group-name::before {
+  content: ""; display: block; width: 170px; height: 40px; box-sizing: border-box; padding: 0;
+  background-image: url("https://ddepotblobv4prod.blob.core.windows.net/pubimages/site/976ed366-bb4b-4ea4-b8fa-7b5f1de84d4e/images/79c5b53b-b8d4-4ead-846c-d8116e300596/original/79c5b53b-b8d4-4ead-846c-d8116e300596.svg");
+  background-position: left center; background-size: contain; background-repeat: no-repeat;
+}
+.appbar .language-text, .appbar .language-arrow, .appbar .language-selector-icon,
+.appbar .ui-switcher button, .appbar .ui-switcher mat-icon { color: #fff !important; }
+.appbar .search-field { background: #fff !important; color: #222 !important; border-radius: 999px !important; transition: box-shadow .25s var(--ease); }
+.appbar .search-field:focus { box-shadow: 0 0 0 3px rgba(140,195,238,.55) !important; outline: none; }
+.appbar .search-icon { color: #555 !important; }
+.appbar .language-selector-button { background: rgba(255,255,255,.12) !important; border-radius: 999px !important; transition: background .2s; }
+.appbar .language-selector-button:hover { background: rgba(255,255,255,.22) !important; }
+
+/* ---------- Hero (drawn in CSS) ---------- */
+main { position: relative; display: flex !important; flex-direction: column; padding-top: 0 !important; }
+main::before {
+  content: "HVAC DISTRIBUTORS  \00B7  EVENTS AND TRAINING";
+  order: -2; display: block; box-sizing: border-box; height: 290px; padding: 38px max(24px, calc(50vw - 330px)) 0;
+  margin: 0 calc(50% - 50vw);
+  color: var(--sky); font: 600 12px/1 Oswald, sans-serif; letter-spacing: .22em;
+  background:
+    radial-gradient(520px 260px at 82% 30%, rgba(140,195,238,.28), transparent 70%),
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(135deg, #0a5aa3 0%, var(--navy) 52%, var(--navy-deep) 100%);
+  animation: gridDrift 28s linear infinite;
+}
+main::after {
+  content: "GET OUT OF THE TRUCK.\A GET IN THE ROOM.";
+  white-space: pre; position: absolute; top: 74px; left: max(24px, calc(50% - 330px)); z-index: 1;
+  font: 700 54px/1.02 Oswald, Impact, sans-serif; letter-spacing: .005em;
+  background: linear-gradient(180deg, #fff 0 50%, var(--sky) 50% 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: heroIn .9s var(--ease) both .1s;
+}
+bt-filter-panel { order: -1; position: relative; z-index: 2; margin-top: -34px; }
+.card-filter-panel { border-radius: 14px !important; box-shadow: 0 10px 30px rgba(0,30,60,.16) !important; border: 1px solid var(--line); animation: heroIn .8s var(--ease) both .25s; }
+bt-event-discover { order: 0; }
+
+/* ---------- Card grid ---------- */
+.EventDiscover { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; padding-top: 26px !important; }
+.EventDiscover > ul.list, .EventDiscover > ul.list > li.list-item,
+.EventDiscover .partition, .EventDiscover ul.card.list { display: contents !important; }
+.EventDiscover .separator { display: none !important; }
+@media (max-width: 900px) { .EventDiscover { grid-template-columns: repeat(2, minmax(0, 1fr)); } main::after { font-size: 44px; } }
+@media (max-width: 600px) { .EventDiscover { grid-template-columns: 1fr; } main::after { font-size: 36px; top: 70px; } main::before { height: 250px; } }
+
+.list-item-product { margin: 0 !important; display: block; }
+.product-item {
+  position: relative; display: block !important; min-height: 100%; padding: 0 !important;
+  background: #fff !important; border: 1px solid var(--line); border-radius: 14px !important; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(20,40,70,.08) !important;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+}
+.product-item:hover { transform: translateY(-6px); border-color: #b9cce0; box-shadow: 0 18px 38px rgba(0,40,80,.18) !important; }
+/* accent bar sweeps in on hover */
+.product-item::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; z-index: 3;
+  background: linear-gradient(90deg, var(--navy), var(--sky)); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease);
+}
+.product-item:hover::before { transform: scaleX(1); }
+
+/* banner sits flush across the top of each card */
+.product-item__imgContainer { display: block !important; position: relative; width: 100% !important; max-width: none !important; height: 118px !important; overflow: hidden; background: var(--navy-ink); margin: 0 !important; flex: 0 0 auto; }
+.product-item__imgContainer bt-responsive-img, .product-item__imgContainer .ImgResponsive { display: block; width: 100%; height: 100%; }
+.product-item__imgContainer img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: center; transition: transform .8s var(--ease); }
+.product-item:hover .product-item__imgContainer img { transform: scale(1.07); }
+.product-item__imgContainer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,30,60,.5)); pointer-events: none; }
+/* price chip sits on the banner, top-right (positioned against the card) */
+.product-item__imgContainer .product-item__price { display: none !important; }
+.product-item__eventDetails > .product-item__price {
+  display: block !important; position: absolute !important; top: 10px !important; right: 10px !important; left: auto !important; bottom: auto !important; z-index: 5;
+  background: var(--navy) !important; color: #fff !important; font: 600 13px/1 Oswald, sans-serif !important; letter-spacing: .06em; padding: 6px 11px !important; border-radius: 999px !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,.3); overflow: hidden;
+}
+.product-item__eventDetails > .product-item__price::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); animation: shine 5s ease-in-out infinite 1.5s; }
+
+/* body */
+.product-item__eventDetails { display: flex !important; position: static !important; flex-direction: column !important; align-items: flex-start; gap: 8px; box-sizing: border-box !important; padding: 0 16px 56px !important; width: 100% !important; max-width: none !important; flex: 1 1 auto; min-width: 0 !important; }
+.product-item__date { display: block !important; flex: 0 0 auto; margin-top: -26px; position: relative; z-index: 4; }
+.bt-date-badge { width: 52px !important; background: #fff !important; border: 1px solid var(--line) !important; border-radius: 6px !important; overflow: hidden; box-shadow: 0 6px 14px rgba(0,30,60,.2); transition: transform .35s var(--ease); }
+.product-item:hover .bt-date-badge { transform: translateY(-3px) rotate(-2deg); }
+.bt-date-badge__month { background: var(--navy) !important; color: #fff !important; font: 600 10px/1 Oswald, sans-serif !important; letter-spacing: .1em; text-transform: uppercase; padding: 4px 0 !important; }
+.bt-date-badge__day { font: 700 24px/1.1 Oswald, sans-serif !important; color: var(--ink) !important; padding: 2px 0 4px !important; }
+.product-item__detailText { display: flex !important; flex-direction: column; gap: 4px; width: 100% !important; max-width: none !important; min-width: 0; }
+.product-item__link { display: block; text-decoration: none; height: auto !important; }
+.product-item__name { height: auto !important; max-height: none !important; margin: 4px 0 2px !important; font: 700 15.5px/1.25 Roboto, sans-serif !important; color: var(--ink) !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3 !important; overflow: hidden !important; transition: color .2s; }
+.product-item:hover .product-item__name { color: var(--navy) !important; }
+.product-item__whenAndWhere { margin: 0 !important; height: auto !important; font: 400 12.5px/1.6 Roboto, sans-serif !important; color: var(--muted) !important; }
+.product-item__whenAndWhere .product-item__separator { display: none; }
+.product-item__whenAndWhere .product-item__break { display: block; }
+.product-item__dateTime::before { content: "\1F552\00A0"; font-size: 11px; filter: grayscale(1) opacity(.7); }
+.product-item__venue::before { content: "\1F4CD\00A0"; font-size: 11px; filter: grayscale(1) opacity(.7); }
+.product-item__dateTime, .product-item__venue { color: var(--muted) !important; }
+
+/* footer call to action */
+.product-item::after {
+  content: "SAVE MY SEAT  \2192"; position: absolute; left: 16px; right: 16px; bottom: 0; height: 44px; display: flex; align-items: center; justify-content: flex-end;
+  border-top: 1px solid var(--line); font: 600 12px/1 Oswald, sans-serif; letter-spacing: .12em; color: var(--navy); background: #fff; transition: background .25s, color .25s, letter-spacing .25s var(--ease);
+}
+.product-item:hover::after { background: linear-gradient(90deg, #fff, #eaf2fa); letter-spacing: .2em; }
+
+/* ---------- Scroll reveal ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes gridDrift { to { background-position: 0 0, 48px 48px, 48px 48px, 0 0; } }
+@keyframes shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+.list-item-product { animation: rise .7s var(--ease) both; }
+@supports (animation-timeline: view()) {
+  .list-item-product { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+}
+
+/* ---------- Buttons, links, focus ---------- */
+.mdc-button--raised, .mdc-button--unelevated, .mat-mdc-raised-button, .mat-mdc-unelevated-button {
+  background: var(--navy) !important; color: #fff !important; border-radius: 999px !important; font: 600 13px Oswald, Impact, sans-serif !important; letter-spacing: .1em; text-transform: uppercase;
+  transition: transform .2s var(--ease), box-shadow .2s;
+}
+.mdc-button--raised:hover, .mdc-button--unelevated:hover, .mat-mdc-raised-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,73,135,.35) !important; }
+a { color: var(--navy); }
+a:focus-visible, button:focus-visible, .product-item:focus-within { outline: 3px solid rgba(0,73,135,.55); outline-offset: 2px; }
+h1, h2, h3 { color: var(--ink); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .list-item-product { opacity: 1 !important; transform: none !important; }
+}
