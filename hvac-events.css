@@ -155,10 +155,6 @@ main::before { content: "HANDS-ON TRAINING  \00B7  LIVE WEBINARS  \00B7  CUSTOME
 main::after { left: 24px; }
 @media (max-width: 1168px) { main::after { left: 24px; } main::before { padding-left: 24px; } }
 .EventDiscover { gap: 20px; }
-.EventDiscover::before {
-  content: "Pick any card for the full agenda, location and registration."; grid-column: 1 / -1;
-  font: 400 13px/1.4 Roboto, sans-serif; color: var(--muted); margin: -6px 0 2px; letter-spacing: .01em;
-}
 
 /* filters stay reachable while scrolling */
 bt-filter-panel { position: sticky; top: 66px; z-index: 20; }
@@ -178,8 +174,6 @@ bt-filter-panel { position: sticky; top: 66px; z-index: 20; }
 .product-item__dateTime { font-size: 12.5px; line-height: 1.4; display: block; min-width: 0; }
 .product-item__name { font-size: 16px !important; line-height: 1.28 !important; letter-spacing: -.005em; -webkit-line-clamp: 3 !important; }
 
-/* honest, always-true call to action (sold-out cards keep their price tag) */
-.product-item::after { content: "VIEW DETAILS  \2192"; }
 
 /* date badge a touch larger for scanning */
 .bt-date-badge { width: 56px !important; }
