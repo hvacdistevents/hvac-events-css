@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HVAC Distributors | Blackthorn event site theme  (v2)
+   HVAC Distributors | Blackthorn event site theme  (v3)
    Deploy: Salesforce > Event Group "HVAC Events" > Custom CSS Url (public https link to this file)
    Mirrors hvacdist.com/r/airflow-events-beta: navy hero, Oswald headings, banner-topped cards,
    pill buttons. Motion is CSS-only and switches off for prefers-reduced-motion.
@@ -145,3 +145,61 @@ h1, h2, h3 { color: var(--ink); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .list-item-product { opacity: 1 !important; transform: none !important; }
 }
+
+/* ==========================================================================
+   v3 refinements: wider layout, location-first cards, calmer prices,
+   clearer calls to action, sticky filters, scroll progress
+   ========================================================================== */
+main, .appbar > * { max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important; }
+main::before { content: "HANDS-ON TRAINING  \00B7  LIVE WEBINARS  \00B7  CUSTOMER EVENTS"; padding-left: max(24px, calc(50vw - 536px)); }
+main::after { left: 24px; }
+@media (max-width: 1168px) { main::after { left: 24px; } main::before { padding-left: 24px; } }
+.EventDiscover { gap: 20px; }
+.EventDiscover::before {
+  content: "Pick any card for the full agenda, location and registration."; grid-column: 1 / -1;
+  font: 400 13px/1.4 Roboto, sans-serif; color: var(--muted); margin: -6px 0 2px; letter-spacing: .01em;
+}
+
+/* filters stay reachable while scrolling */
+bt-filter-panel { position: sticky; top: 66px; z-index: 20; }
+.card-filter-panel { backdrop-filter: saturate(1.2) blur(6px); }
+
+/* price: quiet, informative, no flash */
+.product-item__eventDetails > .product-item__price {
+  background: rgba(255,255,255,.94) !important; color: var(--navy-ink) !important; border: 1px solid rgba(11,37,64,.12);
+  font: 600 12px/1 Oswald, sans-serif !important; letter-spacing: .05em; padding: 5px 10px !important; box-shadow: 0 1px 3px rgba(0,20,45,.18) !important;
+}
+.product-item__eventDetails > .product-item__price::after { display: none !important; animation: none !important; }
+
+/* location first: the answer to "is it near me?" is the first thing under the title */
+.product-item__whenAndWhere { display: flex !important; flex-direction: column; gap: 5px; margin-top: 2px !important; }
+.product-item__venue { order: -1; color: var(--navy) !important; font-weight: 700; font-size: 13px; line-height: 1.35; -webkit-line-clamp: 2; }
+.product-item__venue::before { filter: saturate(.55); opacity: .9; font-size: 12px; }
+.product-item__dateTime { font-size: 12.5px; line-height: 1.4; display: block; min-width: 0; }
+.product-item__name { font-size: 16px !important; line-height: 1.28 !important; letter-spacing: -.005em; -webkit-line-clamp: 3 !important; }
+
+/* honest, always-true call to action (sold-out cards keep their price tag) */
+.product-item::after { content: "VIEW DETAILS  \2192"; }
+
+/* date badge a touch larger for scanning */
+.bt-date-badge { width: 56px !important; }
+.bt-date-badge__day { font-size: 26px !important; }
+
+/* progress line under the top bar */
+@supports (animation-timeline: scroll()) {
+  app-root::before {
+    content: ""; position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 80; background: linear-gradient(90deg, var(--sky), #fff);
+    transform-origin: 0 50%; transform: scaleX(0); animation: progress linear both; animation-timeline: scroll(root);
+  }
+}
+@keyframes progress { to { transform: scaleX(1); } }
+
+/* soft stagger for the first row, in browsers without scroll-driven reveal */
+@supports not (animation-timeline: view()) {
+  .list-item-product:nth-child(3n+2) { animation-delay: .08s; }
+  .list-item-product:nth-child(3n) { animation-delay: .16s; }
+}
+
+/* touch devices: no sticky hover states, bigger tap target */
+@media (hover: none) { .product-item:hover { transform: none; } .product-item::after { height: 48px; } .product-item__eventDetails { padding-bottom: 60px !important; } }
+@media (max-width: 600px) { bt-filter-panel { top: 60px; } main::before { letter-spacing: .14em; font-size: 11px; } .product-item__name { font-size: 16.5px !important; } }
