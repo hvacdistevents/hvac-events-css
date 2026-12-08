@@ -411,3 +411,15 @@ html body .description .content ol > li a, html body .description .content ol > 
 .bottom-checkout-bar { background:rgba(255,255,255,.96) !important; backdrop-filter:blur(8px); border-top:3px solid var(--amber) !important; box-shadow:0 -10px 30px rgba(0,40,80,.12) !important; }
 .bottom-checkout-bar .mdc-button--raised, .bottom-checkout-bar .mat-mdc-raised-button, .checkout-button-container button { font:600 15px/1 Oswald,sans-serif !important; letter-spacing:.14em; text-transform:uppercase; border-radius:999px !important; min-width:240px; animation:cartGlow 2.8s ease-in-out infinite; }
 @media (prefers-reduced-motion:reduce){ .tickets-content .bt-card.cart-item, .order-summary-sticky.bt-card, .checkout-button-container button { animation:none !important; } }
+
+/* ===== v9.1: order summary card (actual selector) ===== */
+html body .summary-container .order-summary-card .bt-card {
+  background: linear-gradient(135deg,#031225 0%,#00305a 55%,#0a3d78 100%) !important;
+  color: #fff !important; border: 0 !important; border-radius: 16px !important;
+  box-shadow: 0 18px 40px rgba(0,30,70,.35) !important; overflow: hidden;
+  border-top: 4px solid var(--amber) !important; animation: cartIn .6s var(--ease) both;
+}
+html body .summary-container .order-summary-card .bt-card * { color: #fff !important; border-color: rgba(255,255,255,.2) !important; }
+html body .summary-container .order-summary-card .bt-card .bt-card-header,
+html body .summary-container .order-summary-card .bt-card h3 { background: transparent !important; }
+html body .summary-container .order-summary-card .bt-card h3 strong { color: var(--amber) !important; letter-spacing: .14em; }
