@@ -374,3 +374,7 @@ main.main > div.details { width:var(--wrap) !important; max-width:none !importan
 .bt-date-badge__month { padding:8px 0 7px !important; }
 .bt-date-badge__day { font-size:38px !important; line-height:1 !important; padding:8px 0 10px !important; height:auto !important; }
 .featured-session-calendar .bt-date-badge__day, .session-calendar .bt-date-badge__day { font-size:32px !important; padding:6px 0 8px !important; }
+
+/* v6: sponsor name readable on the navy sponsor tile */
+.sponsor-item-container .sponsor-info { align-items:center; }
+.sponsor-item-container .sponsor-info h3 { color:#fff !important; font-family:Oswald,Inter,sans-serif; font-size:18px; letter-spacing:.14em; text-transform:uppercase; margin:0 0 0 18px; font-weight:600; }
