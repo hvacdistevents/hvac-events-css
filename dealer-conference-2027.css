@@ -342,3 +342,28 @@ main.main > div.details { width:var(--wrap) !important; max-width:none !importan
 [class*="sponsor-item"]:hover, [class*="sponsor-card"]:hover, .sponsor:hover { transform:translateY(-6px); box-shadow:0 22px 44px rgba(0,30,60,.34) !important; }
 [class*="sponsor"] h2, [class*="sponsor"] h3, [class*="sponsor"] .name { font:600 15px/1.3 Oswald,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#fff; }
 [class*="sponsor"] p, [class*="sponsor"] .description { color:#cfe3f6; }
+
+/* ===== v4: no glare on header language selector / register buttons; roomier date badge ===== */
+.get-tickets-button, .mdc-button--raised, .mat-mdc-raised-button, .mat-mdc-unelevated-button,
+.overview .get-tickets-button, .appbar .get-tickets-button,
+.appbar .language-selector-button, .language-selector-button { animation:none !important; background-image:none; }
+.get-tickets-button::before, .get-tickets-button::after,
+.mdc-button--raised::before, .mdc-button--raised::after,
+.mat-mdc-raised-button::before, .mat-mdc-raised-button::after,
+.mat-mdc-unelevated-button::before, .mat-mdc-unelevated-button::after,
+.mat-mdc-button-persistent-ripple::before, .mat-mdc-button-persistent-ripple::after,
+.mat-ripple, .mat-mdc-button-ripple,
+.language-selector-button::before, .language-selector-button::after,
+.language-selector-button *::before, .language-selector-button *::after,
+.appbar .mat-mdc-button-touch-target { content:none !important; display:none !important; animation:none !important; background:none !important; }
+.get-tickets-button, .mdc-button--raised, .mat-mdc-raised-button, .mat-mdc-unelevated-button { background:linear-gradient(90deg,var(--navy),#0a63b0) !important; box-shadow:0 6px 16px rgba(0,73,135,.28) !important; }
+.appbar .language-selector-button, .appbar .language-selector-button * { -webkit-mask-image:none !important; mask-image:none !important; background-image:none !important; text-shadow:none !important; }
+.appbar .language-selector-button { background:rgba(255,255,255,.14) !important; padding:0 16px !important; gap:8px; }
+@keyframes cta { from,to { box-shadow:0 6px 16px rgba(0,73,135,.28); } }
+
+.bt-date-badge { width:84px !important; min-width:84px; }
+.bt-date-badge__month { font-size:13px !important; line-height:1.1 !important; padding:9px 0 8px !important; letter-spacing:.16em; }
+.bt-date-badge__day { font-size:40px !important; line-height:1.15 !important; padding:8px 0 12px !important; }
+.overview { gap:30px !important; padding:24px 30px !important; }
+.featured-session-calendar .bt-date-badge, .session-calendar .bt-date-badge { width:76px !important; min-width:76px; }
+.featured-session-calendar .bt-date-badge__day, .session-calendar .bt-date-badge__day { font-size:34px !important; padding:6px 0 10px !important; }
