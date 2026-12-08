@@ -393,3 +393,6 @@ html body .description .content ul > li, html body .description .content ol > li
 html body .description .content ul > li::marker, html body .description .content ol > li::marker { content:"" !important; font-size:0 !important; color:transparent !important; }
 html body .description .content ul > li a:link, html body .description .content ul > li a:visited { color:#fff !important; }
 html body .description .content ol > li a:link, html body .description .content ol > li a:visited { color:var(--navy) !important; }
+html body .description .content ul > li a, html body .description .content ul > li a:link, html body .description .content ul > li a:visited { -webkit-text-fill-color:#fff !important; color:#fff !important; }
+html body .description .content ul > li a:hover { -webkit-text-fill-color:var(--amber) !important; }
+html body .description .content ol > li a, html body .description .content ol > li a:link, html body .description .content ol > li a:visited { -webkit-text-fill-color:var(--navy) !important; }
