@@ -367,3 +367,10 @@ main.main > div.details { width:var(--wrap) !important; max-width:none !importan
 .overview { gap:30px !important; padding:24px 30px !important; }
 .featured-session-calendar .bt-date-badge, .session-calendar .bt-date-badge { width:76px !important; min-width:76px; }
 .featured-session-calendar .bt-date-badge__day, .session-calendar .bt-date-badge__day { font-size:34px !important; padding:6px 0 10px !important; }
+
+/* v5: let the date badge grow to fit its content (fixed 60px height was clipping the day number) */
+.date-badge, .bt-date-badge { height:auto !important; min-height:0 !important; max-height:none !important; }
+.bt-date-badge { overflow:hidden; display:flex !important; flex-direction:column; }
+.bt-date-badge__month { padding:8px 0 7px !important; }
+.bt-date-badge__day { font-size:38px !important; line-height:1 !important; padding:8px 0 10px !important; height:auto !important; }
+.featured-session-calendar .bt-date-badge__day, .session-calendar .bt-date-badge__day { font-size:32px !important; padding:6px 0 8px !important; }
