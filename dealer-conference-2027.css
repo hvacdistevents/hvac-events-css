@@ -270,3 +270,30 @@ main::after { width:90px; height:90px; top:30px; }
 *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
 .bt-card, .time-block, .overview, .EventDetail__coverImage { opacity:1 !important; transform:none !important; }
 }
+
+/* ===== v2 fixes (live-tested) ===== */
+bt-event-invite-only { display:none !important; }
+.cover-container { overflow:visible !important; z-index:3; }
+.EventDetail__coverImage { background:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@edc10a6/dealer-conference-banner-2027-v2.png") center/100% 100% no-repeat; }
+.EventDetail__coverImage img, img.ImgResponsive.cover { opacity:0 !important; }
+.about, .details { width:auto !important; flex:none !important; }
+.column-container { background:transparent !important; padding-top:132px !important; }
+.column-container::before { top:72px !important; }
+.description .content p:first-child, .description .content p:nth-child(2) { font-family:Oswald,sans-serif !important; }
+.description .content p, .description .content p * { font-size:15.5px !important; line-height:1.7 !important; }
+.bt-tab-bar { box-shadow:0 0 0 100vmax #0b1f3a; clip-path:inset(0 -100vmax); }
+main::before, main::after { content:none !important; }
+main:has(.cover-container)::before { content:"" !important; }
+main:has(.cover-container)::after { content:"" !important; }
+.featured-sessions-container, .featured-sessions-container > * { background-color:transparent !important; }
+.featured-sessions-container { background:linear-gradient(135deg,#00305a,#004987 55%,#2b1d6b) !important; }
+.featured-session-header { background:linear-gradient(90deg,#f7b733,#ff6b5e) !important; }
+.featured-session-container, .featured-session-container * { color:#fff !important; }
+.featured-session-calendar .bt-date-badge__day { color:#1c2635 !important; }
+.featured-session-name { color:#fff !important; font:700 30px/1.1 Oswald,sans-serif !important; }
+.featured-session-start-date { color:#8cc3ee !important; }
+.session-nav { height:auto !important; min-height:56px; overflow:visible !important; margin-bottom:34px !important; align-items:center; }
+.session-nav a { display:inline-flex !important; align-items:center; justify-content:center; min-height:40px; }
+.session-nav a[aria-selected="true"], .session-nav a[aria-selected="true"] * { color:#fff !important; }
+mat-tab-nav-panel, .session-group, .session-group > section { background:transparent !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; }
+.session-group { padding-top:30px !important; margin-top:0 !important; }
