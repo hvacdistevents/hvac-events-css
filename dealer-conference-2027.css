@@ -388,3 +388,8 @@ main.main > div.details { width:var(--wrap) !important; max-width:none !importan
 /* Registration reminder: amber callout (use <blockquote> in the description) */
 .description .content blockquote { margin:16px 0; padding:14px 18px; border-left:4px solid var(--amber); background:#fff8e6; border-radius:0 10px 10px 0; font:500 15px/1.6 Roboto,sans-serif; color:var(--ink); }
 .description .content h3 { font:700 22px/1.2 Oswald,sans-serif; color:var(--navy-ink); letter-spacing:.01em; margin:26px 0 8px; }
+
+/* v7.1: force white label inside the vendor button (editor wraps link text in spans) */
+.description .content a[href*="jotform.com"], .description .content a[href*="jotform.com"] * { color:#fff !important; -webkit-text-fill-color:#fff !important; text-shadow:none !important; opacity:1 !important; }
+.description .content a[href*="jotform.com"] { margin:10px 0 6px; line-height:1 !important; text-align:center; }
+.description .content p:has(> a[href*="jotform.com"]) { margin:14px 0 0; }
