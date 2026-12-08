@@ -396,3 +396,18 @@ html body .description .content ol > li a:link, html body .description .content 
 html body .description .content ul > li a, html body .description .content ul > li a:link, html body .description .content ul > li a:visited { -webkit-text-fill-color:#fff !important; color:#fff !important; }
 html body .description .content ul > li a:hover { -webkit-text-fill-color:var(--amber) !important; }
 html body .description .content ol > li a, html body .description .content ol > li a:link, html body .description .content ol > li a:visited { -webkit-text-fill-color:var(--navy) !important; }
+
+/* ===== v9: registration cart, immersive checkout ===== */
+@keyframes cartIn { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+@keyframes cartGlow { 0%,100%{box-shadow:0 10px 26px rgba(0,73,135,.22)} 50%{box-shadow:0 14px 34px rgba(212,175,106,.38)} }
+.tickets-content .bt-card.cart-item { position:relative; overflow:hidden; border-radius:16px !important; border:1px solid var(--line) !important; background:linear-gradient(135deg,#fff 0%,#f3f8fd 100%) !important; box-shadow:0 14px 34px rgba(0,40,80,.12) !important; animation:cartIn .6s var(--ease) both; }
+.tickets-content .bt-card.cart-item::before { content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:linear-gradient(180deg,var(--amber),var(--navy)); }
+.tickets-content .bt-card.cart-item:hover { transform:translateY(-3px); transition:transform .3s var(--ease); }
+.ticket-price { font:700 22px/1 Oswald,sans-serif !important; letter-spacing:.04em; color:var(--navy) !important; }
+.ticket-count-wrapper { border-radius:12px; }
+.order-summary-sticky.bt-card { border-radius:16px !important; border:1px solid var(--line) !important; background:linear-gradient(160deg,#031225 0%,#00305a 70%,#0a3d78 100%) !important; color:#fff !important; box-shadow:0 18px 40px rgba(0,30,60,.3) !important; animation:cartIn .7s var(--ease) .1s both; }
+.order-summary-sticky.bt-card * { color:inherit; }
+.order-summary-sticky .order-summary-content { font:500 14px/1.6 Roboto,sans-serif; }
+.bottom-checkout-bar { background:rgba(255,255,255,.96) !important; backdrop-filter:blur(8px); border-top:3px solid var(--amber) !important; box-shadow:0 -10px 30px rgba(0,40,80,.12) !important; }
+.bottom-checkout-bar .mdc-button--raised, .bottom-checkout-bar .mat-mdc-raised-button, .checkout-button-container button { font:600 15px/1 Oswald,sans-serif !important; letter-spacing:.14em; text-transform:uppercase; border-radius:999px !important; min-width:240px; animation:cartGlow 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce){ .tickets-content .bt-card.cart-item, .order-summary-sticky.bt-card, .checkout-button-container button { animation:none !important; } }
