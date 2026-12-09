@@ -423,3 +423,47 @@ html body .summary-container .order-summary-card .bt-card * { color: #fff !impor
 html body .summary-container .order-summary-card .bt-card .bt-card-header,
 html body .summary-container .order-summary-card .bt-card h3 { background: transparent !important; }
 html body .summary-container .order-summary-card .bt-card h3 strong { color: var(--amber) !important; letter-spacing: .14em; }
+
+/* ~~~~~ v10: immersive overview: reasons, agenda timeline, venue photo, room request, callouts ~~~~~ */
+/* Reasons to attend: every bullet list after the stat tiles becomes a grid of white cards */
+html body .description .content ul:nth-of-type(n+2) { display:grid !important; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; list-style:none !important; margin:18px 0 30px; padding:0; }
+html body .description .content ul:nth-of-type(n+2) > li { position:relative; overflow:hidden; margin:0; padding:22px 20px 20px; border-radius:14px; background:#fff !important; color:var(--ink) !important; border:1px solid var(--line); border-top:4px solid var(--amber); box-shadow:0 8px 22px rgba(0,40,80,.1) !important; font:400 15px/1.55 Roboto,sans-serif; animation:rise .7s var(--ease) both !important; transition:transform .25s var(--ease), box-shadow .25s; }
+html body .description .content ul:nth-of-type(n+2) > li:hover { transform:translateY(-4px); box-shadow:0 14px 30px rgba(0,40,80,.18) !important; }
+html body .description .content ul:nth-of-type(n+2) > li::before { display:none !important; }
+html body .description .content ul:nth-of-type(n+2) > li strong { display:block; font:700 19px/1.25 Oswald,sans-serif !important; color:var(--navy) !important; letter-spacing:.03em; text-transform:uppercase; margin-bottom:8px; }
+/* Day headings */
+html body .description .content h3 { font:700 18px/1.2 Oswald,sans-serif !important; color:var(--navy) !important; letter-spacing:.08em; text-transform:uppercase; margin:24px 0 8px; }
+/* Agenda: every numbered list after the breakout paths becomes a timeline */
+html body .description .content ol:nth-of-type(n+2) { display:block !important; counter-reset:none; margin:10px 0 24px 6px; padding:0 0 0 20px; border-left:3px solid var(--amber); }
+html body .description .content ol:nth-of-type(n+2) > li { counter-increment:none; display:block; position:relative; margin:0; padding:9px 0 9px 4px; background:none !important; border:0 !important; border-radius:0; box-shadow:none !important; font:400 15.5px/1.45 Roboto,sans-serif; color:var(--ink); transform:none !important; }
+html body .description .content ol:nth-of-type(n+2) > li::before { all:unset; content:""; position:absolute; left:-29.5px; top:15px; width:10px; height:10px; border-radius:50%; background:var(--navy); border:3px solid #fff; box-shadow:0 0 0 2px var(--amber); }
+html body .description .content ol:nth-of-type(n+2) > li::after { content:none !important; }
+html body .description .content ol:nth-of-type(n+2) > li strong { display:inline-block; min-width:96px; font:700 15px/1.3 Oswald,sans-serif !important; color:var(--navy) !important; letter-spacing:.06em; }
+/* Venue photo and its credit line */
+html body .description .content img[src*="venue-"] { display:block; width:100%; height:auto; max-height:460px; object-fit:cover; margin:14px 0 6px; border-radius:16px; border:1px solid var(--line); box-shadow:0 16px 38px rgba(0,40,80,.2); animation:rise .8s var(--ease) both; }
+html body .description .content p:has(> img[src*="venue-"]) + p, html body .description .content p:has(> img[src*="venue-"]) + p * { margin:0 0 14px; font-size:12px !important; line-height:1.4 !important; color:var(--muted) !important; text-align:right; }
+/* Callout: a paragraph that is fully underlined in the editor */
+html body .description .content p:has(> u:only-child) { margin:16px 0 !important; padding:16px 18px 16px 20px; border-left:5px solid var(--amber); border-radius:10px; background:linear-gradient(90deg,rgba(212,175,106,.22),rgba(212,175,106,.06)); }
+html body .description .content p:has(> u:only-child) u { text-decoration:none !important; color:var(--navy-ink) !important; font-weight:500; }
+/* Room request button (email link with a subject line); swap to the Jotform link later and it keeps the button style */
+html body .description .content a[href^="mailto:"][href*="subject"] { display:inline-block; padding:14px 30px; border-radius:999px; background:linear-gradient(90deg,var(--navy),#0a63b0); color:#fff !important; font:600 14px/1 Oswald,sans-serif !important; letter-spacing:.14em; text-transform:uppercase; text-decoration:none !important; box-shadow:0 6px 16px rgba(0,73,135,.28); transition:transform .2s var(--ease), box-shadow .2s; }
+html body .description .content a[href^="mailto:"][href*="subject"]:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(0,73,135,.4); }
+html body .description .content p:has(> a[href^="mailto:"][href*="subject"]) { margin:16px 0 10px; }
+html body .description .content a[href^="mailto:"]:not([href*="subject"]) { color:var(--navy) !important; font-weight:600; text-decoration:underline; text-decoration-color:var(--amber); text-underline-offset:3px; }
+/* v10 responsive */
+@media (max-width:900px) {
+html body .description .content h2 { font-size:26px; }
+html body .description .content img[src*="venue-"] { max-height:360px; }
+}
+@media (max-width:600px) {
+html body .description .content h2 { font-size:23px; margin-top:28px; }
+html body .description .content ul:nth-of-type(n+2) { grid-template-columns:1fr; }
+html body .description .content ul:nth-of-type(n+2) > li { padding:18px 16px 16px; }
+html body .description .content ol:nth-of-type(n+2) > li strong { display:block; min-width:0; margin-bottom:2px; }
+html body .description .content a[href*="jotform.com"], html body .description .content a[href^="mailto:"][href*="subject"] { display:block; text-align:center; padding:16px 18px; }
+html body .description .content img[src*="venue-"] { max-height:240px; border-radius:12px; }
+html body .description .content p:has(> u:only-child) { padding:14px 14px 14px 16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+html body .description .content ul:nth-of-type(n+2) > li, html body .description .content img[src*="venue-"] { animation:none !important; transition:none !important; }
+}
