@@ -563,3 +563,5 @@ html body a.sponsor-item-container:has(img[src*="daikin-logo"]) { display:block 
 html body a.sponsor-item-container:has(img[src*="daikin-logo"])::before { content:""; display:block; width:100%; aspect-ratio:1280/360; background:#07101f url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@f82112b/daikin-showroom-banner.webp") center/cover no-repeat; border-bottom:3px solid var(--amber); }
 html body a.sponsor-item-container:has(img[src*="daikin-logo"]) .sponsor-info { padding:14px 22px; }
 @media (prefers-reduced-motion:reduce) { html body a.sponsor-item-container:has(img[src*="daikin-logo"])::before { background-image:none; } }
+html body a.sponsor-item-container:has(img[src*="daikin-logo"]) { padding:0 !important; }
+html body a.sponsor-item-container:has(img[src*="daikin-logo"]) .sponsor-info { justify-content:flex-start !important; padding:16px 24px !important; }
