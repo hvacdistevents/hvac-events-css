@@ -495,3 +495,8 @@ html body .EventDetail__coverImage img, html body .EventDetail__coverImage bt-re
 html body .bt-card img, html body .session-item-container img, html body .cover-image-container img { object-fit:cover !important; object-position:center !important; image-rendering:auto; }
 /* session description: responsive 16:9 video embed (YouTube) in Airflow frame */
 html body .session-description .content iframe, html body .description .content iframe[src*="youtube"] { display:block; width:100% !important; max-width:900px; height:auto !important; aspect-ratio:16/9; margin:18px 0 6px; border:0; border-radius:14px; background:#07101f; box-shadow:0 0 0 1px rgba(140,195,238,.35), 0 14px 34px rgba(0,30,60,.28); }
+
+/* ~~~~~ v12: agenda end times fit, parking cards ~~~~~ */
+html body .description .content ol:nth-of-type(n+2) > li strong { min-width:150px; white-space:nowrap; }
+html body .description .content h2 + p + ul:last-of-type > li, html body .description .content ul:nth-of-type(n+2) > li { hyphens:auto; }
+@media (max-width:600px) { html body .description .content ol:nth-of-type(n+2) > li strong { min-width:0; white-space:normal; } }
