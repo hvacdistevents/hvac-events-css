@@ -23,28 +23,46 @@ def build(num,rows,pre):
 VIEW=btn(EVENT,'btn-view-2027.gif',280,52,'View the event page')
 ROOMB=btn(ROOM,'btn-room-2027.gif',220,50,'Request a room','left')
 PARK="Use the <strong>Penn Square Garage, 24 S Duke Street</strong>. It connects to the hotel on Level 2. Take a ticket at the gate, and if you're staying with us, ask the front desk to validate it at check-in."
+
+S='5780bcc'
+def spk(n): return f'{CDN}{S}/spk-{n}-120.jpg'
+def keynote(): return f'''<tr><td bgcolor="#ffffff" class="pad" style="background:#ffffff;padding:14px 40px 0 40px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#004987" style="background:#004987;border-top:4px solid #d4af6a;border-radius:0 0 12px 12px;padding:18px 20px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="76" valign="top"><img src="{spk('basu')}" width="64" height="64" alt="Dr. Anirban Basu" style="display:block;border-radius:32px;border:2px solid #d4af6a;"></td><td valign="top"><p class="h" style="margin:0 0 4px 0;font:700 12px/1 Oswald,'Arial Narrow',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d4af6a;">Don't miss &middot; Fri 9:00 AM &middot; Everyone</p><p class="b" style="margin:0 0 4px 0;font:700 18px/1.3 Roboto,Arial,sans-serif;color:#ffffff;">Keynote: Dr. Anirban Basu</p><p class="b" style="margin:0;font:400 14px/1.5 Roboto,Arial,sans-serif;color:#cfe1f2;">Chief economist for Associated Builders and Contractors on what rates, building and labor mean for replacement demand, pricing and hiring in 2027.</p></td></tr></table></td></tr></table></td></tr>'''
+def bo(rnd,time,pic,title,who,desc,aud,hot=False):
+    bd='#d4af6a' if hot else '#dde3ea';bg='#faf4e6' if hot else '#ffffff'
+    tag=f'<span style="background:#d4af6a;color:#00305a;font:700 11px/1 Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:9px;">Spotlight</span> ' if hot else ''
+    return f'''<tr><td bgcolor="#ffffff" class="pad" style="background:#ffffff;padding:8px 40px 0 40px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="{bg}" style="background:{bg};border:1px solid {bd};border-left:4px solid #d4af6a;border-radius:0 10px 10px 0;padding:12px 14px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="64" valign="top"><img src="{spk(pic)}" width="52" height="52" alt="{who}" style="display:block;border-radius:26px;"></td><td valign="top"><p class="h" style="margin:0 0 3px 0;font:700 12px/1.2 Oswald,'Arial Narrow',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b8924a;">{tag}Breakout {rnd} &middot; {time}</p><p class="b" style="margin:0 0 2px 0;font:700 16px/1.3 Roboto,Arial,sans-serif;color:#0b2540;">{title}</p><p class="b" style="margin:0 0 4px 0;font:500 13px/1.4 Roboto,Arial,sans-serif;color:#004987;">{who}</p><p class="b" style="margin:0;font:400 14px/1.5 Roboto,Arial,sans-serif;color:#1c2635;">{desc} <strong style="color:#0b2540;">Best for:</strong> {aud}</p></td></tr></table></td></tr></table></td></tr>'''
+def rnd(label): return f'<tr><td bgcolor="#ffffff" class="pad" style="background:#ffffff;padding:18px 40px 0 40px;"><p class="h" style="margin:0;font:700 15px/1.2 Oswald,\'Arial Narrow\',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#0b2540;">{label}</p></td></tr>'
+def stats2(): return '<tr><td bgcolor="#ffffff" class="pad" style="background:#ffffff;padding:16px 40px 0 40px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="stack stack-gap" width="50%" valign="top" style="padding-right:6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#f3f5f8" style="background:#f3f5f8;border-radius:10px;padding:14px 16px;"><p class="h" style="margin:0;font:700 30px/1 Oswald,Arial,sans-serif;color:#004987;">43%</p><p class="b" style="margin:4px 0 0 0;font:400 13px/1.45 Roboto,Arial,sans-serif;color:#1c2635;">of builders couldn\'t find HVAC workers in Sept 2026 (NAHB). Breakout A covers recruiting.</p></td></tr></table></td><td class="stack" width="50%" valign="top" style="padding-left:6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#f3f5f8" style="background:#f3f5f8;border-radius:10px;padding:14px 16px;"><p class="h" style="margin:0;font:700 30px/1 Oswald,Arial,sans-serif;color:#004987;">23%</p><p class="b" style="margin:4px 0 0 0;font:400 13px/1.45 Roboto,Arial,sans-serif;color:#1c2635;">of 2024 HVAC deals involved private equity (Simpro). Breakout B covers financing growth.</p></td></tr></table></td></tr></table></td></tr>'
+A=lambda hot=None:(rnd('Round A &middot; 10:30&ndash;11:15 AM'),
+ bo('A','10:30 AM','lane','Recruiting and Retaining Employees','Andrew Lane and Kent Keller, MANTEC','Where good candidates come from and why they stay.','owners, service managers, anyone who hires.',hot=='rec'),
+ bo('A','10:30 AM','piper','AI That Works as Hard as You Do, Part 1','Brian Piper','What AI does well, where it falls short and what office work it can take off your plate. No tech background needed.','everyone in the office.'),
+ bo('A','10:30 AM','centeno','Amana Advantage Program','Alicia Centeno, Daikin','The program and what changes in 2027.','owners, sales managers, anyone selling Amana.'))
+B=lambda hot=None:(rnd('Round B &middot; 11:30 AM&ndash;12:15 PM'),
+ bo('B','11:30 AM','piper','AI That Works as Hard as You Do, Part 2','Brian Piper','Putting AI into your daily work, with simple guardrails for your crew.','anyone who took Part 1, or wants it practical.'),
+ bo('B','11:30 AM','caraway','Acquisitions and Expansion','Dillon Caraway, Live Oak Bank','How lenders view a contracting business and how to finance a buyout or growth.','owners thinking about growth, succession or a sale.',hot=='acq'),
+ bo('B','11:30 AM','centeno','DDDP: Daikin Ductless Design Pro','Alicia Centeno, Daikin','The program and what changes in 2027.','owners, sales managers, ductless sellers and installers.'))
+J=lambda *x:''.join(''.join(i) if isinstance(i,tuple) else i for i in x)
 E={}
 E['38']=(f"Room requests close February 8. Here's what's on for March 11-12.",
  intro('Countdown: 38 days',f'{FN}, your room deadline is a week out.',"March 11-12 is coming up fast. If you're staying Thursday night, send us your room request by <strong>February 8</strong> and our team will take care of the rest.")
- +ROOMB+h2('A quick look at the two days')
+ +ROOMB+h2('Friday morning, built around your shop')+keynote()+stats2()+h2('A quick look at the two days')
  +sched([('Thursday','Check-in and trade show open at 3:00 PM, welcome reception, dinner and the 2026 Dealer Awards, then the 40-year social'),('Friday','Breakfast in the trade show, Dr. Anirban Basu\'s economy keynote, two rounds of breakouts, closing lunch and grand prize drawing')])
  +VIEW+card('Bringing a teammate?','Everyone attending needs their own registration. Send them the event page and they can sign up in a minute.'))
 E['14']=("Two weeks out: the keynote, the breakouts and where to park.",
  intro('Countdown: 14 days',f'Two weeks to go, {FN}.',"Here's your game plan so there are no surprises when you get to Lancaster.")
- +h2('Friday keynote')+p("Dr. Anirban Basu walks through what the 2027 economy means for our business. It's the one session we'd tell everyone to be in the room for.")
- +h2('Pick your breakouts')+p('Two rounds Friday morning: Recruiting and Retaining, AI Part 1 or the Amana Advantage at 10:30, then AI Part 2, Acquisitions and Expansion or DDDP at 11:30. You can pick when you get there.')
+ +h2('Build your Friday morning')+p('One keynote for everyone, then two rounds of breakouts with three picks each. Choose what fits your shop. You can decide when you get there, but it helps to know where you\'re headed.')+keynote()+J(A('rec'))+J(B('acq'))
  +h2('Parking')+p(PARK)+VIEW+card('Still need a room?','The February 8 request deadline has passed. Email <a href="mailto:marketing@hvacdist.com" style="color:#004987;font-weight:700;">marketing@hvacdist.com</a> and we\'ll see what we can do.'))
 E['3']=("Three days out: arrival time, parking and what to bring.",
  intro('Countdown: 3 days',f"Almost time, {FN}.","Thursday afternoon you'll walk into the Lancaster Marriott at Penn Square. A short checklist before you go:")
  +card('When to arrive','Check-in, the networking lounge and the trade show open at <strong>3:00 PM Thursday, March 11</strong>. The welcome reception starts at 5:00.')
  +card('Where to park',PARK)
- +card('Bring','Your phone with this email or your registration, business cards, and an appetite. Dinner and the Dealer Awards start at 6:00 PM.')
+ +h2('Pick your breakouts')+keynote()+J(A())+J(B())+card('Bring','Your phone with this email or your registration, business cards, and an appetite. Dinner and the Dealer Awards start at 6:00 PM.')
  +card("Can't make it?",'Reply to this email or write <a href="mailto:marketing@hvacdist.com" style="color:#004987;font-weight:700;">marketing@hvacdist.com</a> so we can release your spot.')
  +VIEW)
 E['0']=("Check-in opens at 3:00 PM at the Lancaster Marriott.",
  intro("Today's the day",f'See you this afternoon, {FN}.','Doors open at <strong>3:00 PM</strong> at the Lancaster Marriott at Penn Square, 25 S Queen Street. Park in the Penn Square Garage, 24 S Duke Street, and take Level 2 into the hotel.')
  +h2('Tonight')+sched([('3:00&ndash;5:00 PM','Check-in, networking lounge and trade show opens'),('5:00&ndash;6:00 PM','Welcome reception and vendor fair'),('6:00&ndash;7:30 PM','Dinner and 2026 Dealer Awards'),('7:30 PM','Evening social: 40 Years of Partners for Success')])
- +card('Tomorrow','Breakfast in the trade show at 8:00 AM, and Dr. Basu\'s keynote at 9:00.')+VIEW)
+ +h2('Tomorrow morning')+p('Breakfast in the trade show at 8:00 AM, then the keynote.')+keynote()+sched([('10:30 AM','Round A: Recruiting and Retaining, AI Part 1, or Amana Advantage'),('11:30 AM','Round B: AI Part 2, Acquisitions and Expansion, or DDDP'),('12:30 PM','Closing lunch and grand prize drawing')])+VIEW)
 import json
 for k,(pre,rows) in E.items():
     b=build(k,rows,pre)
