@@ -500,3 +500,60 @@ html body .session-description .content iframe, html body .description .content 
 html body .description .content ol:nth-of-type(n+2) > li strong { min-width:150px; white-space:nowrap; }
 html body .description .content h2 + p + ul:last-of-type > li, html body .description .content ul:nth-of-type(n+2) > li { hyphens:auto; }
 @media (max-width:600px) { html body .description .content ol:nth-of-type(n+2) > li strong { min-width:0; white-space:normal; } }
+
+
+/* ~~~~~ v13: Blackthorn serves every uploaded image through a 100x100 proxy and crops it. Swap in the full-size files, stop the cropping. ~~~~~ */
+/* 1. full-size artwork (matched by uploaded file name) */
+img[src*="session-80s.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-80s.jpg") !important}
+img[src*="session-acquisitions-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-acquisitions-v2.jpg") !important}
+img[src*="session-acquisitions-v3.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-acquisitions-v3.jpg") !important}
+img[src*="session-acquisitions.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-acquisitions.jpg") !important}
+img[src*="session-ai1-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-ai1-v2.jpg") !important}
+img[src*="session-ai1-v3.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-ai1-v3.jpg") !important}
+img[src*="session-ai1.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-ai1.jpg") !important}
+img[src*="session-ai2-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-ai2-v2.jpg") !important}
+img[src*="session-ai2-v3.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-ai2-v3.jpg") !important}
+img[src*="session-ai2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-ai2.jpg") !important}
+img[src*="session-amana-advantage-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-amana-advantage-v4.jpg") !important}
+img[src*="session-amana-advantage-v3.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-amana-advantage-v4.jpg") !important}
+img[src*="session-breakfast-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-breakfast-v2.jpg") !important}
+img[src*="session-breakfast.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-breakfast.jpg") !important}
+img[src*="session-checkin-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-checkin-v2.jpg") !important}
+img[src*="session-checkin.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-checkin.jpg") !important}
+img[src*="session-closing-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-closing-v2.jpg") !important}
+img[src*="session-closing.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-closing.jpg") !important}
+img[src*="session-dddp-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-dddp-v4.jpg") !important}
+img[src*="session-dddp-v3.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-dddp-v4.jpg") !important}
+img[src*="session-dinner-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-dinner-v2.jpg") !important}
+img[src*="session-dinner.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-dinner.jpg") !important}
+img[src*="session-keynote-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-keynote-v2.jpg") !important}
+img[src*="session-keynote.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-keynote.jpg") !important}
+img[src*="session-recruiting-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-recruiting-v2.jpg") !important}
+img[src*="session-recruiting-v3.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-recruiting-v3.jpg") !important}
+img[src*="session-recruiting.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-recruiting.jpg") !important}
+img[src*="session-social-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-social-v2.jpg") !important}
+img[src*="session-welcome-v2.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-welcome-v2.jpg") !important}
+img[src*="session-welcome-v3.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-welcome-v3.jpg") !important}
+img[src*="session-welcome.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/session-welcome.jpg") !important}
+img[src*="anirban-basu.png"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/anirban-basu.png") !important}
+img[src*="alicia-centeno.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/alicia-centeno.jpg") !important}
+img[src*="andrew-lane.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/andrew-lane.jpg") !important}
+img[src*="brian-piper.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/brian-piper.jpg") !important}
+img[src*="dillon-caraway.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/dillon-caraway.jpg") !important}
+img[src*="kent-keller.jpg"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/kent-keller.jpg") !important}
+img[src*="daikin-logo-white-v2.png"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/daikin-logo-white-v2.png") !important}
+img[src*="daikin-logo-white.png"]{content:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/daikin-logo-white.png") !important}
+/* 2. session banner: whole artwork, never cropped (2000x760) */
+html body .cover-image-container { aspect-ratio:2000/760 !important; height:auto !important; min-height:0 !important; max-height:none !important; }
+html body .cover-image-container bt-responsive-img { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; }
+html body .cover-image-container img { width:100% !important; height:100% !important; object-fit:contain !important; object-position:center !important; }
+/* 3. sponsor logos: whole logo, sized for a wide mark */
+html body .sponsor-profile-image { width:240px !important; height:64px !important; flex:0 0 auto; display:flex; align-items:center; }
+html body .sponsor-profile-image bt-responsive-img { display:block; width:100% !important; height:100% !important; }
+html body .sponsor-profile-image img { width:100% !important; height:100% !important; object-fit:contain !important; object-position:left center !important; }
+/* 4. speaker photos: face centred, sharp */
+html body .profile-image img, html body .avatar img { object-fit:cover !important; object-position:center 22% !important; }
+/* 5. overview "reasons" cards are white: links inside them must be navy, not the white used on the dark stat tiles */
+html body .description .content ul:nth-of-type(n+2) > li a, html body .description .content ul:nth-of-type(n+2) > li a:link, html body .description .content ul:nth-of-type(n+2) > li a:visited { color:var(--navy) !important; -webkit-text-fill-color:var(--navy) !important; font-weight:700; text-decoration:underline; text-decoration-color:var(--amber); text-underline-offset:3px; }
+html body .description .content ul:nth-of-type(n+2) > li a:hover { color:var(--navy-ink) !important; -webkit-text-fill-color:var(--navy-ink) !important; }
+@media (max-width:600px) { html body .sponsor-profile-image { width:150px !important; height:48px !important; } }
