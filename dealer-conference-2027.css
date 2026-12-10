@@ -100,7 +100,7 @@ content:""; position:absolute; top:22px; left:0; right:0; height:40px; border-ra
 background:linear-gradient(90deg,var(--navy-deep),var(--navy) 50%,var(--navy-deep)); box-shadow:0 6px 18px rgba(0,48,90,.28), inset 0 0 0 1px rgba(140,195,238,.25);
 }
 .column-container::before {
-content:"1987 \2014 2027  \2022  40 YEARS OF PARTNERSHIP  \2022  ECONOMIST KEYNOTE  \2022  PRACTICAL BREAKOUTS  \2022  TRADE SHOW  \2022  DEALER AWARDS  \2022  1987 \2014 2027  \2022  40 YEARS OF PARTNERSHIP  \2022  ECONOMIST KEYNOTE  \2022  PRACTICAL BREAKOUTS  \2022  TRADE SHOW  \2022  DEALER AWARDS  \2022  1987 \2014 2027  \2022  40 YEARS OF PARTNERSHIP  \2022  ECONOMIST KEYNOTE  \2022  PRACTICAL BREAKOUTS  \2022  TRADE SHOW  \2022  DEALER AWARDS  \2022  ";
+content:"PARTNERS FOR SUCCESS  \2022  ECONOMIST KEYNOTE  \2022  PRACTICAL BREAKOUTS  \2022  TRADE SHOW  \2022  DEALER AWARDS  \2022  PARTNERS FOR SUCCESS  \2022  ECONOMIST KEYNOTE  \2022  PRACTICAL BREAKOUTS  \2022  TRADE SHOW  \2022  DEALER AWARDS  \2022  PARTNERS FOR SUCCESS  \2022  ECONOMIST KEYNOTE  \2022  PRACTICAL BREAKOUTS  \2022  TRADE SHOW  \2022  DEALER AWARDS  \2022  ";
 position:absolute; top:22px; left:0; z-index:2; width:max-content; height:40px; line-height:40px; white-space:pre; pointer-events:none;
 font:600 12px/40px Oswald,sans-serif; letter-spacing:.24em; color:#fff;
 animation:ticker 36s linear infinite; will-change:transform;
