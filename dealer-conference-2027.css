@@ -485,3 +485,13 @@ html body .description .content ol:first-of-type > li { padding:16px 14px 16px 6
 html body .session-description .content p, html body .session-description .content p * { font-size:15px !important; }
 html body .session-description .content p:first-child, html body .session-description .content p:first-child * { font-size:16px !important; }
 }
+
+/* ~~~~~ v11: banner sharpness/no-distortion + session video embed ~~~~~ */
+/* banner: locked 3.2:1 box, artwork never stretched; 2x source for high-DPI screens */
+html body .EventDetail__coverImage { aspect-ratio:1600/500 !important; height:auto !important; background-color:#07101f !important; background-image:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@main/dealer-conference-banner-2027-v6.png") !important; background-size:contain !important; background-position:center !important; background-repeat:no-repeat !important; animation:none !important; transform:none !important; image-rendering:auto; }
+html body .EventDetail__coverImage::after { display:none !important; }
+html body .EventDetail__coverImage img, html body .EventDetail__coverImage bt-responsive-img { opacity:0 !important; }
+/* event list / session cards: keep artwork proportions, never squash */
+html body .bt-card img, html body .session-item-container img, html body .cover-image-container img { object-fit:cover !important; object-position:center !important; image-rendering:auto; }
+/* session description: responsive 16:9 video embed (YouTube) in Airflow frame */
+html body .session-description .content iframe, html body .description .content iframe[src*="youtube"] { display:block; width:100% !important; max-width:900px; height:auto !important; aspect-ratio:16/9; margin:18px 0 6px; border:0; border-radius:14px; background:#07101f; box-shadow:0 0 0 1px rgba(140,195,238,.35), 0 14px 34px rgba(0,30,60,.28); }
