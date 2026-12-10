@@ -488,7 +488,7 @@ html body .session-description .content p:first-child, html body .session-descri
 
 /* ~~~~~ v11: banner sharpness/no-distortion + session video embed ~~~~~ */
 /* banner: locked 3.2:1 box, artwork never stretched; 2x source for high-DPI screens */
-html body .EventDetail__coverImage { aspect-ratio:1600/500 !important; height:auto !important; background-color:#07101f !important; background-image:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@d421c5d/dealer-conference-banner-2027-v8.png") !important; background-size:contain !important; background-position:center !important; background-repeat:no-repeat !important; animation:none !important; transform:none !important; image-rendering:auto; }
+html body .EventDetail__coverImage { aspect-ratio:1600/500 !important; height:auto !important; background-color:#07101f !important; background-image:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@45ef010/dealer-conference-banner-2027-v9.png") !important; background-size:contain !important; background-position:center !important; background-repeat:no-repeat !important; animation:none !important; transform:none !important; image-rendering:auto; }
 html body .EventDetail__coverImage::after { display:none !important; }
 html body .EventDetail__coverImage img, html body .EventDetail__coverImage bt-responsive-img { opacity:0 !important; }
 /* event list / session cards: keep artwork proportions, never squash */
