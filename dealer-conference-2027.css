@@ -434,11 +434,11 @@ html body .description .content ul:nth-of-type(n+2) > li strong { display:block;
 /* Day headings */
 html body .description .content h3 { font:700 18px/1.2 Oswald,sans-serif !important; color:var(--navy) !important; letter-spacing:.08em; text-transform:uppercase; margin:24px 0 8px; }
 /* Agenda: every numbered list after the breakout paths becomes a timeline */
-html body .description .content ol:nth-of-type(n+2) { display:block !important; counter-reset:none; margin:10px 0 24px 6px; padding:0 0 0 20px; border-left:3px solid var(--amber); }
-html body .description .content ol:nth-of-type(n+2) > li { counter-increment:none; display:block; position:relative; margin:0; padding:9px 0 9px 4px; background:none !important; border:0 !important; border-radius:0; box-shadow:none !important; font:400 15.5px/1.45 Roboto,sans-serif; color:var(--ink); transform:none !important; }
-html body .description .content ol:nth-of-type(n+2) > li::before { all:unset; content:""; position:absolute; left:-29.5px; top:15px; width:10px; height:10px; border-radius:50%; background:var(--navy); border:3px solid #fff; box-shadow:0 0 0 2px var(--amber); }
-html body .description .content ol:nth-of-type(n+2) > li::after { content:none !important; }
-html body .description .content ol:nth-of-type(n+2) > li strong { display:inline-block; min-width:96px; font:700 15px/1.3 Oswald,sans-serif !important; color:var(--navy) !important; letter-spacing:.06em; }
+html body .description .content ol:nth-of-type(n):not(:has(> li > a)) { display:block !important; counter-reset:none; margin:10px 0 24px 6px; padding:0 0 0 20px; border-left:3px solid var(--amber); }
+html body .description .content ol:nth-of-type(n):not(:has(> li > a)) > li { counter-increment:none; display:block; position:relative; margin:0; padding:9px 0 9px 4px; background:none !important; border:0 !important; border-radius:0; box-shadow:none !important; font:400 15.5px/1.45 Roboto,sans-serif; color:var(--ink); transform:none !important; }
+html body .description .content ol:nth-of-type(n):not(:has(> li > a)) > li::before { all:unset; content:""; position:absolute; left:-29.5px; top:15px; width:10px; height:10px; border-radius:50%; background:var(--navy); border:3px solid #fff; box-shadow:0 0 0 2px var(--amber); }
+html body .description .content ol:nth-of-type(n):not(:has(> li > a)) > li::after { content:none !important; }
+html body .description .content ol:nth-of-type(n):not(:has(> li > a)) > li strong { display:inline-block; min-width:96px; font:700 15px/1.3 Oswald,sans-serif !important; color:var(--navy) !important; letter-spacing:.06em; }
 /* Venue photo and its credit line */
 html body .description .content img[src*="venue-"] { display:block; width:100%; height:auto; max-height:460px; object-fit:cover; margin:14px 0 6px; border-radius:16px; border:1px solid var(--line); box-shadow:0 16px 38px rgba(0,40,80,.2); animation:rise .8s var(--ease) both; }
 html body .description .content p:has(> img[src*="venue-"]) + p, html body .description .content p:has(> img[src*="venue-"]) + p * { margin:0 0 14px; font-size:12px !important; line-height:1.4 !important; color:var(--muted) !important; text-align:right; }
@@ -459,7 +459,7 @@ html body .description .content img[src*="venue-"] { max-height:360px; }
 html body .description .content h2 { font-size:23px; margin-top:28px; }
 html body .description .content ul:nth-of-type(n+2) { grid-template-columns:1fr; }
 html body .description .content ul:nth-of-type(n+2) > li { padding:18px 16px 16px; }
-html body .description .content ol:nth-of-type(n+2) > li strong { display:block; min-width:0; margin-bottom:2px; }
+html body .description .content ol:nth-of-type(n):not(:has(> li > a)) > li strong { display:block; min-width:0; margin-bottom:2px; }
 html body .description .content a[href*="jotform.com"], html body .description .content a[href^="mailto:"][href*="subject"] { display:block; text-align:center; padding:16px 18px; }
 html body .description .content img[src*="venue-"] { max-height:240px; border-radius:12px; }
 html body .description .content p:has(> u:only-child) { padding:14px 14px 14px 16px; }
@@ -472,8 +472,8 @@ html body .description .content ul:nth-of-type(n+2) > li, html body .description
 html body .description .content p em { display:inline !important; }
 html body .description .content p:has(> em:first-child), html body .description .content p:has(> em:first-child) * { font-size:12.5px !important; line-height:1.5 !important; color:var(--muted) !important; }
 html body .description .content ul:nth-of-type(n+2) > li { font-size:14px !important; line-height:1.55 !important; }
-html body .description .content ol:nth-of-type(n+2) > li { font-size:14.5px !important; }
-html body .description .content ol:first-of-type > li { font-size:13.5px !important; line-height:1.55 !important; }
+html body .description .content ol:nth-of-type(n):not(:has(> li > a)) > li { font-size:14.5px !important; }
+html body .description .content ol:nth-of-type(n):has(> li > a) > li { font-size:13.5px !important; line-height:1.55 !important; }
 /* Session detail pages: scope, what we will discuss, who should attend */
 html body .session-description .content p, html body .session-description .content p * { font-size:15.5px !important; line-height:1.65 !important; }
 html body .session-description .content p { margin:0 0 12px !important; max-width:900px; color:var(--ink); }
@@ -481,7 +481,7 @@ html body .session-description .content p:first-child, html body .session-descri
 html body .session-description .content p strong { color:var(--navy) !important; font-weight:700; }
 html body .session-description .content p:last-child { margin-bottom:0 !important; }
 @media (max-width:600px) {
-html body .description .content ol:first-of-type > li { padding:16px 14px 16px 60px; }
+html body .description .content ol:nth-of-type(n):has(> li > a) > li { padding:16px 14px 16px 60px; }
 html body .session-description .content p, html body .session-description .content p * { font-size:15px !important; }
 html body .session-description .content p:first-child, html body .session-description .content p:first-child * { font-size:16px !important; }
 }
@@ -497,9 +497,9 @@ html body .bt-card img, html body .session-item-container img, html body .cover-
 html body .session-description .content iframe, html body .description .content iframe[src*="youtube"] { display:block; width:100% !important; max-width:900px; height:auto !important; aspect-ratio:16/9; margin:18px 0 6px; border:0; border-radius:14px; background:#07101f; box-shadow:0 0 0 1px rgba(140,195,238,.35), 0 14px 34px rgba(0,30,60,.28); }
 
 /* ~~~~~ v12: agenda end times fit, parking cards ~~~~~ */
-html body .description .content ol:nth-of-type(n+2) > li strong { min-width:150px; white-space:nowrap; }
+html body .description .content ol:nth-of-type(n):not(:has(> li > a)) > li strong { min-width:150px; white-space:nowrap; }
 html body .description .content h2 + p + ul:last-of-type > li, html body .description .content ul:nth-of-type(n+2) > li { hyphens:auto; }
-@media (max-width:600px) { html body .description .content ol:nth-of-type(n+2) > li strong { min-width:0; white-space:normal; } }
+@media (max-width:600px) { html body .description .content ol:nth-of-type(n):not(:has(> li > a)) > li strong { min-width:0; white-space:normal; } }
 
 
 /* ~~~~~ v13: Blackthorn serves every uploaded image through a 100x100 proxy and crops it. Swap in the full-size files, stop the cropping. ~~~~~ */
@@ -579,3 +579,11 @@ html body .EventDetail__coverImage::after { display:block !important; content:""
 @keyframes afBob { from{translate:0 0} to{translate:0 -10%} }
 @keyframes afPulse { from{opacity:.85} to{opacity:1} }
 @media (prefers-reduced-motion:reduce) { html body .EventDetail__coverImage::before, html body .EventDetail__coverImage bt-responsive-img::before, html body .EventDetail__coverImage bt-responsive-img::after { animation:none !important; } }
+
+/* ===== v16 (Dec 15): no ticker; tab labels Sessions / Presenters ===== */
+html body .column-container::before, html body .column-container::after { content:none !important; display:none !important; animation:none !important; }
+html body .column-container { padding-top:56px !important; }
+html body .bt-tab-link[href$="/sessions"], html body .bt-tab-link[href$="/speakers"] { font-size:0 !important; letter-spacing:0 !important; }
+html body .bt-tab-link[href$="/sessions"]::after, html body .bt-tab-link[href$="/speakers"]::after { font:600 12px/1 Oswald,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+html body .bt-tab-link[href$="/sessions"]::after { content:"Sessions"; }
+html body .bt-tab-link[href$="/speakers"]::after { content:"Presenters"; }
