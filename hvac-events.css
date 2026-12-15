@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HVAC Distributors | Blackthorn event site theme  (v4: no kicker line, featured event slot via featured.css)
+   HVAC Distributors | Blackthorn event site theme  (v5: no hero text, slim hero band, featured event slot via featured.css)
    Deploy: Salesforce > Event Group "HVAC Events" > Custom CSS Url (public https link to this file)
    Mirrors hvacdist.com/r/airflow-events-beta: navy hero, Oswald headings, banner-topped cards,
    pill buttons. Motion is CSS-only and switches off for prefers-reduced-motion.
@@ -198,3 +198,8 @@ bt-filter-panel { position: sticky; top: 66px; z-index: 20; }
 /* touch devices: no sticky hover states, bigger tap target */
 @media (hover: none) { .product-item:hover { transform: none; } .product-item::after { height: 48px; } .product-item__eventDetails { padding-bottom: 60px !important; } }
 @media (max-width: 600px) { bt-filter-panel { top: 60px; } main::before { letter-spacing: .14em; font-size: 11px; } .product-item__name { font-size: 16.5px !important; } }
+
+/* v5: hero text removed; hero is a slim navy band behind the filters */
+main::after { content: none !important; display: none !important; }
+main::before { height: 120px !important; padding-top: 0 !important; }
+@media (max-width: 600px) { main::before { height: 96px !important; } }

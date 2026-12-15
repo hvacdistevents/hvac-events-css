@@ -1,66 +1,85 @@
 /* ==========================================================================
    HVAC Distributors | Featured event slot for the Blackthorn event page
-   Loaded by hvac-events.css via @import (served from @main so it can change
-   without touching the Custom CSS Url in Salesforce).
+   Loaded by hvac-events.css via @import (served from @main, so the pick can
+   change without touching the Custom CSS Url in Salesforce).
 
-   Rule: feature the upcoming, published event with the LOWEST fill rate
-   (registered / capacity), so the event that needs seats most rises to the top.
-   Ties go to the sooner event. Events with no seat limit are skipped.
+   Rule: feature the published event in the next 90 days, with a seat limit,
+   that has the LOWEST fill rate (registered / capacity). Ties go to the
+   sooner event. Updated each weekday morning by a scheduled task.
 
    Current pick (2026-12-15): Daikin TC-5c VRV Commissioning (Mount Joy) | 3/3/27 - 3/4/27
-   0 registered of 25 seats = 0% full.  Card id: 5a7AQl1hGCD
-   To change the featured event, replace every "5a7AQl1hGCD" in this file with the new card id
-   (the last part of the event link on the public page).
+   Card id: 5a7AQl1hGCD   (last part of the event link on the public page)
+   To change the featured event, replace every "5a7AQl1hGCD" in this file.
    ========================================================================== */
 
 /* FEATURED_ID: 5a7AQl1hGCD */
+
+/* full-width slot at the top of the list; normal cards flow underneath */
 .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) {
-  order: -1;
-  grid-column: 1 / -1;
+  order: -1; grid-column: 1 / -1;
 }
 
-/* ---------- Featured card layout (wide, image left, details right) ---------- */
+/* the card fills the whole row */
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) > bt-event-item { flex: 1 1 auto; width: 100%; display: flex; }
+
+/* short horizontal banner: label strip on top, photo left, details right */
 .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item {
   display: grid !important;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 384px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 0;
   border: 2px solid var(--navy);
-  box-shadow: 0 14px 34px rgba(0, 48, 90, .18) !important;
+  box-shadow: 0 10px 26px rgba(0, 48, 90, .16) !important;
 }
-.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer {
-  height: 100% !important; min-height: 240px;
-}
-.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer img {
-  object-position: left center !important;
-}
-.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__eventDetails {
-  padding: 22px 26px 64px !important; justify-content: flex-start;
-}
-.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__date {
-  margin-top: 0;
-}
-.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__detailText::before {
-  content: "FEATURED EVENT  \00B7  SEATS STILL OPEN";
-  display: inline-block; align-self: flex-start; margin-bottom: 4px;
-  padding: 5px 10px; border-radius: 999px;
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item:hover { transform: translateY(-3px); }
+
+/* label strip across the top of the card */
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item::before {
+  content: "\2605  FEATURED EVENT  \00B7  SEATS STILL OPEN";
+  position: static; grid-column: 1 / -1; grid-row: 1;
+  height: auto; transform: none; padding: 9px 16px;
   background: var(--navy); color: #fff;
-  font: 600 11px/1 Oswald, sans-serif; letter-spacing: .14em;
-}
-.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__name {
-  font-size: 22px !important; line-height: 1.22 !important; -webkit-line-clamp: 3 !important;
-}
-.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__whenAndWhere {
-  font-size: 14px !important;
-}
-.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item::after {
-  left: auto; width: calc(46.5% - 26px); right: 26px; content: "RESERVE YOUR SEAT  \2192";
+  font: 600 12px/1 Oswald, sans-serif; letter-spacing: .16em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
-/* phones: stack like the other cards, keep the badge and border */
+/* photo: wide and short, kept at 384px wide so Blackthorn serves the same 384x132 banner the other cards use (wider boxes get a cropped square version) */
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer {
+  grid-column: 1; grid-row: 2; height: auto !important; min-height: 132px; align-self: stretch;
+}
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer img {
+  object-fit: cover; object-position: center center !important;
+}
+
+/* details: date badge beside the text, call to action bottom right */
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__eventDetails {
+  grid-column: 2; grid-row: 2;
+  flex-direction: row !important; align-items: flex-start; gap: 16px;
+  padding: 18px 110px 52px 22px !important;
+}
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__date { margin-top: 0; }
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__name {
+  font-size: 19px !important; line-height: 1.25 !important; min-height: 0; -webkit-line-clamp: 2 !important; margin-top: 0 !important;
+}
+
+/* price chip on the right, same style and spot as the other cards (just under the strip) */
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__eventDetails > .product-item__price {
+  top: 40px !important; right: 12px !important;
+}
+
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item::after {
+  content: "RESERVE YOUR SEAT  \2192";
+  left: calc(384px + 22px); right: 22px; width: auto; height: 42px;
+}
+
+/* phones and narrow tablets: photo becomes a short strip under the label */
 @media (max-width: 700px) {
-  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item { display: block !important; }
-  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer { height: 160px !important; min-height: 0; }
-  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__eventDetails { padding: 0 16px 56px !important; }
+  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
+  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item::before { font-size: 11px; letter-spacing: .12em; padding: 8px 14px; }
+  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer { grid-column: 1; grid-row: 2; height: 110px !important; }
+  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__eventDetails {
+    grid-column: 1; grid-row: 3; flex-direction: column !important; gap: 6px; padding: 0 16px 56px !important;
+  }
   .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__date { margin-top: -26px; }
-  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__name { font-size: 18px !important; }
+  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__name { font-size: 17px !important; }
   .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item::after { left: 16px; right: 16px; width: auto; }
 }
