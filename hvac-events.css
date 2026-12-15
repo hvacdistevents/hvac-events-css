@@ -5,7 +5,7 @@
    pill buttons. Motion is CSS-only and switches off for prefers-reduced-motion.
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap');
-@import url('https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@main/featured.css');
+@import url('featured.css');  /* same commit as this file: every change ships with a new commit hash in the Salesforce Custom CSS Url */
 
 :root {
   --navy: #004987; --navy-deep: #00305a; --navy-ink: #0b2540; --sky: #8cc3ee;

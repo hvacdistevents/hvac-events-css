@@ -1,7 +1,8 @@
 /* ==========================================================================
    HVAC Distributors | Featured event slot for the Blackthorn event page
-   Loaded by hvac-events.css via @import (served from @main, so the pick can
-   change without touching the Custom CSS Url in Salesforce).
+   Loaded by hvac-events.css via a relative @import, so it ships at the same
+   commit. To change the pick: edit this file, commit, push, then set the
+   Salesforce Event Group "HVAC Events" Custom CSS Url to the new commit hash.
 
    Rule: feature the published event in the next 90 days, with a seat limit,
    that has the LOWEST fill rate (registered / capacity). Ties go to the
