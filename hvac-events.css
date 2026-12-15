@@ -1,10 +1,11 @@
 /* ==========================================================================
-   HVAC Distributors | Blackthorn event site theme  (v3)
+   HVAC Distributors | Blackthorn event site theme  (v4: no kicker line, featured event slot via featured.css)
    Deploy: Salesforce > Event Group "HVAC Events" > Custom CSS Url (public https link to this file)
    Mirrors hvacdist.com/r/airflow-events-beta: navy hero, Oswald headings, banner-topped cards,
    pill buttons. Motion is CSS-only and switches off for prefers-reduced-motion.
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@main/featured.css');
 
 :root {
   --navy: #004987; --navy-deep: #00305a; --navy-ink: #0b2540; --sky: #8cc3ee;
@@ -151,7 +152,7 @@ h1, h2, h3 { color: var(--ink); }
    clearer calls to action, sticky filters, scroll progress
    ========================================================================== */
 main, .appbar > * { max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important; }
-main::before { content: "HANDS-ON TRAINING  \00B7  LIVE WEBINARS  \00B7  CUSTOMER EVENTS"; padding-left: max(24px, calc(50vw - 536px)); }
+main::before { content: ""; padding-left: max(24px, calc(50vw - 536px)); }  /* v4: kicker line removed */
 main::after { left: 24px; }
 @media (max-width: 1168px) { main::after { left: 24px; } main::before { padding-left: 24px; } }
 .EventDiscover { gap: 20px; }

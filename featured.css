@@ -1,0 +1,66 @@
+/* ==========================================================================
+   HVAC Distributors | Featured event slot for the Blackthorn event page
+   Loaded by hvac-events.css via @import (served from @main so it can change
+   without touching the Custom CSS Url in Salesforce).
+
+   Rule: feature the upcoming, published event with the LOWEST fill rate
+   (registered / capacity), so the event that needs seats most rises to the top.
+   Ties go to the sooner event. Events with no seat limit are skipped.
+
+   Current pick (2026-12-15): Daikin TC-5c VRV Commissioning (Mount Joy) | 3/3/27 - 3/4/27
+   0 registered of 25 seats = 0% full.  Card id: 5a7AQl1hGCD
+   To change the featured event, replace every "5a7AQl1hGCD" in this file with the new card id
+   (the last part of the event link on the public page).
+   ========================================================================== */
+
+/* FEATURED_ID: 5a7AQl1hGCD */
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) {
+  order: -1;
+  grid-column: 1 / -1;
+}
+
+/* ---------- Featured card layout (wide, image left, details right) ---------- */
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  border: 2px solid var(--navy);
+  box-shadow: 0 14px 34px rgba(0, 48, 90, .18) !important;
+}
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer {
+  height: 100% !important; min-height: 240px;
+}
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer img {
+  object-position: left center !important;
+}
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__eventDetails {
+  padding: 22px 26px 64px !important; justify-content: flex-start;
+}
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__date {
+  margin-top: 0;
+}
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__detailText::before {
+  content: "FEATURED EVENT  \00B7  SEATS STILL OPEN";
+  display: inline-block; align-self: flex-start; margin-bottom: 4px;
+  padding: 5px 10px; border-radius: 999px;
+  background: var(--navy); color: #fff;
+  font: 600 11px/1 Oswald, sans-serif; letter-spacing: .14em;
+}
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__name {
+  font-size: 22px !important; line-height: 1.22 !important; -webkit-line-clamp: 3 !important;
+}
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__whenAndWhere {
+  font-size: 14px !important;
+}
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item::after {
+  left: auto; width: calc(46.5% - 26px); right: 26px; content: "RESERVE YOUR SEAT  \2192";
+}
+
+/* phones: stack like the other cards, keep the badge and border */
+@media (max-width: 700px) {
+  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item { display: block !important; }
+  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer { height: 160px !important; min-height: 0; }
+  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__eventDetails { padding: 0 16px 56px !important; }
+  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__date { margin-top: -26px; }
+  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__name { font-size: 18px !important; }
+  .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item::after { left: 16px; right: 16px; width: auto; }
+}
