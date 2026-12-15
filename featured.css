@@ -47,6 +47,11 @@
 .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer {
   grid-column: 1; grid-row: 2; height: auto !important; min-height: 132px; align-self: stretch;
 }
+/* image fills the box without setting its height (keeps the banner short) */
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer bt-responsive-img,
+.list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer .ImgResponsive {
+  position: absolute !important; inset: 0; height: 100% !important;
+}
 .list-item-product:has(a.product-item__link[href*="5a7AQl1hGCD"]) .product-item__imgContainer img {
   object-fit: cover; object-position: center center !important;
 }
