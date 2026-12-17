@@ -43,3 +43,7 @@ html body:has(bt-cart .order-summary-card .card-body:empty) .bottom-checkout-bar
 html body:has(bt-cart .order-summary-card .card-body:empty) bt-cart mat-form-field { animation:none; }
 html body:has(bt-cart .order-summary-card .card-body:empty) bt-cart .tickets-content > .card-wrapper:first-of-type .bt-card.cart-item mat-form-field { animation:v18qty 1.8s var(--ease) infinite; }
 html body bt-cart .order-summary-card .card-body:empty::before { content:"No passes added yet. Set Qty to 1 on Both Days for yourself, or choose Thursday or Friday only."; }
+html body bt-cart .cart-item .description { margin:14px 0 14px !important; padding:0 4px !important; min-height:0 !important; height:auto !important; }
+html body bt-cart .cart-item .description .content, html body bt-cart .cart-item .description bt-rich-text { min-height:0 !important; height:auto !important; padding:0 !important; }
+html body bt-cart .cart-item .description .content p { margin:0 !important; }
+html body bt-cart .cart-item .ticket-count-wrapper { margin-bottom:16px !important; }
