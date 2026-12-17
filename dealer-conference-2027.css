@@ -757,11 +757,11 @@ html body app-checkout:has(bt-sessions):has(button[aria-label="remove"][data-tes
    ========================================================================== */
 
 /* 1. Public-facing event name (the Salesforce record name stays internal) */
-html body section.appbar-header h1.title bt-rich-text .content,
+html body section.appbar-header :is(h1.title, h1.appbar-title) bt-rich-text .content,
 html body .name-container h2.event-name bt-rich-text .content { font-size:0 !important; line-height:0 !important; }
-html body section.appbar-header h1.title bt-rich-text .content > *,
+html body section.appbar-header :is(h1.title, h1.appbar-title) bt-rich-text .content > *,
 html body .name-container h2.event-name bt-rich-text .content > * { display:none !important; }
-html body section.appbar-header h1.title bt-rich-text .content::after {
+html body section.appbar-header :is(h1.title, h1.appbar-title) bt-rich-text .content::after {
   content:"HVAC Distributors Annual Conference & Trade Show";
   font:600 16px/1.25 Oswald,sans-serif !important; letter-spacing:.04em; color:#fff;
 }
@@ -770,7 +770,7 @@ html body .name-container h2.event-name bt-rich-text .content::after {
   display:block; font:700 28px/1.12 Oswald,Impact,sans-serif !important; color:var(--navy-ink);
 }
 @media (max-width:700px) {
-  html body section.appbar-header h1.title bt-rich-text .content::after { content:"Annual Conference & Trade Show"; font-size:14px !important; }
+  html body section.appbar-header :is(h1.title, h1.appbar-title) bt-rich-text .content::after { content:"Annual Conference & Trade Show"; font-size:14px !important; }
   html body .name-container h2.event-name bt-rich-text .content::after { font-size:22px !important; }
 }
 
