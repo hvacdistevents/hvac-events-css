@@ -1133,3 +1133,18 @@ html body bt-event-attendeelink-cancellation .action-button * { color:inherit !i
 @media (max-width:700px) {
   html body app-checkout main.main.content-container { padding-bottom:140px !important; }
 }
+
+/* Touch screens keep "hover" after a tap: keep the saved look instead of flipping to a red "Remove" */
+@media (hover:none) {
+  html body bt-attendee-sessions .event-action button[aria-label="remove"]:hover {
+    background:linear-gradient(90deg,#c9a45c,#ecd394) !important; color:#0b2540 !important; box-shadow:0 0 0 5px rgba(212,175,106,.22) !important;
+  }
+  html body bt-attendee-sessions .event-action button[aria-label="remove"] .remove-text { font-size:0 !important; }
+  html body bt-attendee-sessions .event-action button[aria-label="remove"] .remove-text::after { content:"\2713  Seat saved \00b7  tap to remove"; font-size:12.5px; }
+  html body bt-attendee-sessions .event-row:hover .event-image img { transform:none; }
+}
+/* Phone stepper: no boxed headers */
+@media (max-width:599.98px) {
+  html body app-checkout .mat-horizontal-stepper-header { border:0 !important; outline:0 !important; padding:8px 6px !important; }
+  html body app-checkout .mat-step-label-selected .mat-step-text-label { text-decoration:none !important; }
+}
