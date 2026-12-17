@@ -270,7 +270,7 @@ html, body { overflow-x: clip !important; }
 /* phones: the menu was opening upward under the header (backdrop-filter traps fixed children).
    Make it a bottom sheet instead. */
 @media (max-width: 600px) {
-  .card-filter-panel { backdrop-filter: none !important; }
+  .card-filter-panel { backdrop-filter: none !important; animation: none !important; transform: none !important; }   /* the entrance animation leaves a transform that also traps fixed children */
   bt-filter-panel .filter-combobox-listbox {
     position: fixed !important; left: 10px !important; right: 10px !important; top: auto !important; bottom: 10px !important;
     margin: 0 !important; min-width: 0 !important; width: auto !important; max-height: 72vh !important; z-index: 1000 !important;
