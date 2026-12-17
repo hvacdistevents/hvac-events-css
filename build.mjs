@@ -20,6 +20,6 @@ const bundle = [
 ].join('\n');
 if (/@import url\('(featured|calendar)/.test(bundle)) throw new Error('local @import left in bundle');
 writeFileSync(new URL('./hvac-events.bundle.css', import.meta.url), bundle);
-const min = csso.minify(bundle, { restructure: true, comments: false }).css;
+const min = csso.minify(bundle, { restructure: false, comments: false }).css;
 writeFileSync(new URL('./hvac-events.min.css', import.meta.url), `/* HVAC Distributors events theme | built ${new Date().toISOString().slice(0,10)} | source: github.com/hvacdistevents/hvac-events-css */\n` + min);
 console.log('bundle', bundle.length, 'min', min.length);

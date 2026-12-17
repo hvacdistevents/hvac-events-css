@@ -265,7 +265,8 @@ bt-calendar-listing-main bt-event-list:not(:empty)::before {
 /* ---- hvac-events.css ---- */
 /* ==========================================================================
    HVAC Distributors | Blackthorn event site theme  (v6.2: branch filter; v6: calendar view via calendar.css, themed filter bar + Filter by menu ready for Location/State keywords)
-   Deploy: Salesforce > Event Group "HVAC Events" > Custom CSS Url (public https link to this file)
+   Deploy (v7+): edit hvac-events.css / featured.css / calendar.css, run `node build.mjs` (needs `npm i csso`),
+   commit, then point Salesforce > Event Group "HVAC Events" > Custom CSS Url at hvac-events.min.css @ that commit.
    Mirrors hvacdist.com/r/airflow-events-beta: navy hero, Oswald headings, banner-topped cards,
    pill buttons. Motion is CSS-only and switches off for prefers-reduced-motion.
    ========================================================================== */
