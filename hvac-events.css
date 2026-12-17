@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HVAC Distributors | Blackthorn event site theme  (v6: calendar view via calendar.css, themed filter bar + Filter by menu ready for Location/State keywords)
+   HVAC Distributors | Blackthorn event site theme  (v6.2: branch filter; v6: calendar view via calendar.css, themed filter bar + Filter by menu ready for Location/State keywords)
    Deploy: Salesforce > Event Group "HVAC Events" > Custom CSS Url (public https link to this file)
    Mirrors hvacdist.com/r/airflow-events-beta: navy hero, Oswald headings, banner-topped cards,
    pill buttons. Motion is CSS-only and switches off for prefers-reduced-motion.
@@ -286,3 +286,14 @@ bt-filter-panel .filter-combobox-option[aria-selected="true"],
 bt-filter-panel .filter-combobox-option[aria-selected="true"]:hover,
 bt-filter-panel .filter-combobox-option[aria-selected="true"]:focus,
 bt-filter-panel .filter-combobox-option[aria-selected="true"]:focus-visible { background: var(--navy) !important; color: #fff !important; }
+
+/* v6.2 | Filter by = branches & training centers only (Dec 2026: Harrisburg and Youngwood closed; Morgantown & Martinsburg, WV added)
+   Location keywords hold the branches; the State group and the venue-only Lancaster keyword are hidden. */
+.filter-combobox-listbox li[role="separator"],
+.filter-combobox-listbox li[role="separator"] ~ li,
+.filter-combobox-listbox li[id="cat-opt-kw-Lancaster"],
+.filter-combobox-listbox li[id="cat-opt-kw-Harrisburg"],
+.filter-combobox-listbox li[id="cat-opt-kw-Youngwood"] { display: none !important; }
+.filter-combobox-listbox .filter-menu-header:first-child h3 { font-size: 0 !important; }
+.filter-combobox-listbox .filter-menu-header:first-child h3::after { content: "Branch / training center"; font-size: 11px; }
+.filter-combobox-listbox { max-height: min(70vh, 520px); overflow-y: auto; }
