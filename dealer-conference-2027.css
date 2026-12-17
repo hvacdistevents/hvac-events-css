@@ -1165,3 +1165,47 @@ html body bt-event-attendeelink-cancellation .action-button * { color:inherit !i
   html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008aHEAQ"])::before,
   html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008X3EAI"])::before { white-space:normal !important; }
 }
+
+/* ==========================================================================
+   v20 | Day choice: Both Days / Thursday Only / Friday Only passes.
+   Thursday-only checkouts have 2 steps (no breakouts), so step labels follow the step count.
+   ========================================================================== */
+
+/* Two-step checkout (Thursday only): step 2 is Confirm, not Breakouts */
+html body app-checkout:has(mat-step-header[aria-setsize="2"]) mat-step-header[aria-posinset="2"] .mat-step-text-label::after { content:"Confirm"; }
+html body app-checkout:has(mat-step-header[aria-setsize="2"]) mat-step-header[aria-posinset="2"] .mat-step-label:empty::after { content:"Confirm"; font:600 12px/1 Oswald,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+html body app-checkout:has(mat-step-header[aria-setsize="2"]):has(mat-step-header[aria-posinset="1"][aria-selected="true"]) .bottom-checkout-bar button.action-button .mdc-button__label::after { content:"Next: confirm"; }
+html body app-checkout:has(mat-step-header[aria-setsize="2"]):has(mat-step-header[aria-posinset="1"][aria-selected="true"]) .bottom-checkout-bar::before { content:"One form per person. Thursday only, so no breakout picks needed."; }
+html body app-checkout:has(mat-step-header[aria-setsize="2"]):has(mat-step-header[aria-posinset="2"][aria-selected="true"]) .bottom-checkout-bar button.action-button .mdc-button__label::after { content:"Complete registration"; font-size:15px; letter-spacing:.12em; }
+html body app-checkout:has(mat-step-header[aria-setsize="2"]):has(mat-step-header[aria-posinset="2"][aria-selected="true"]) .bottom-checkout-bar::before {
+  content:"Free to attend. No payment needed."; position:absolute; left:max(24px, calc(50vw - 560px)); top:50%; transform:translateY(-50%);
+  font:600 13px/1.35 Roboto,sans-serif; color:var(--navy-ink);
+}
+html body app-checkout:has(mat-step-header[aria-setsize="2"]):has(mat-step-header[aria-posinset="2"][aria-selected="true"]) .bt-card-header:not(.order-summary-card *) strong { font-size:0 !important; letter-spacing:0 !important; }
+html body app-checkout:has(mat-step-header[aria-setsize="2"]):has(mat-step-header[aria-posinset="2"][aria-selected="true"]) .bt-card-header:not(.order-summary-card *) strong::after { content:"Confirm your details"; font-size:13px; letter-spacing:.16em; }
+@media (max-width:700px) {
+  html body app-checkout:has(mat-step-header[aria-setsize="2"]) .bottom-checkout-bar::before { display:none !important; }
+  html body app-checkout:has(mat-step-header[aria-setsize="2"]):has(mat-step-header[aria-posinset="2"][aria-selected="true"]) .bottom-checkout-bar button.action-button .mdc-button__label::after { content:"Register"; }
+}
+
+/* Cart: "Which days are you coming?" */
+html body bt-cart .tickets-content::before {
+  content:"Which days are you coming?"; display:block; margin:0 0 4px; font:700 26px/1.15 Oswald,sans-serif; color:var(--navy-ink);
+}
+html body bt-cart .tickets-content::after {
+  content:"Most dealers come for both days. Set Qty to the number of people on each pass. Friday passes pick their breakouts next; Thursday-only passes skip that step.";
+  display:block; order:-1; margin:0 0 14px; font:400 14.5px/1.55 Roboto,sans-serif; color:var(--muted);
+}
+html body bt-cart .tickets-content { display:flex; flex-direction:column; }
+html body bt-cart .tickets-content::before { order:-2; }
+html body bt-cart .tickets-content .bt-card.cart-item { position:relative; transition:box-shadow .25s, transform .25s; }
+html body bt-cart .tickets-content .bt-card.cart-item:first-of-type { box-shadow:0 0 0 2px var(--amber), 0 18px 40px rgba(0,40,80,.12) !important; }
+html body bt-cart .tickets-content .bt-card.cart-item:first-of-type::before {
+  content:"Recommended \00b7  full experience"; position:absolute; top:-12px; left:22px; z-index:3; padding:6px 12px; border-radius:999px;
+  background:var(--amber); color:var(--navy-deep); font:700 11px/1 Oswald,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+}
+/* Nothing chosen yet: point at the Both Days pass */
+html body:has(bt-cart .order-summary-card .card-body:empty) .bottom-checkout-bar::before { content:"Choose a pass: set Qty to 1 on Both Days (or Thursday / Friday only)."; }
+html body:has(bt-cart .order-summary-card .card-body:empty) bt-cart mat-form-field { animation:none; }
+html body:has(bt-cart .order-summary-card .card-body:empty) bt-cart .tickets-content .bt-card.cart-item:first-of-type mat-form-field { animation:v18qty 1.8s var(--ease) infinite; }
+html body bt-cart .order-summary-card .card-body:empty::before { content:"No passes added yet. Set Qty to 1 on Both Days for yourself, or choose Thursday or Friday only."; }
