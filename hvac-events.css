@@ -258,3 +258,26 @@ bt-filter-panel .filter-combobox-option[aria-selected="true"] mat-icon { color: 
   bt-filter-panel .filter-combobox-listbox { position: fixed !important; left: 12px !important; right: 12px !important; top: auto !important; bottom: 12px !important; min-width: 0 !important; max-height: 70vh; }
   bt-filter-panel .menu-button { height: 44px !important; }
 }
+
+/* ==========================================================================
+   v6.1 audit fixes
+   ========================================================================== */
+/* the full-bleed hero band is 100vw wide, which includes the scrollbar: clip the extra few px */
+html, body { overflow-x: clip !important; }
+/* keyword chips only render on events republished after tagging; the venue line already shows
+   location, so hide them everywhere for a consistent card */
+.product-item .keyword-container { display: none !important; }
+/* phones: the menu was opening upward under the header (backdrop-filter traps fixed children).
+   Make it a bottom sheet instead. */
+@media (max-width: 600px) {
+  .card-filter-panel { backdrop-filter: none !important; }
+  bt-filter-panel .filter-combobox-listbox {
+    position: fixed !important; left: 10px !important; right: 10px !important; top: auto !important; bottom: 10px !important;
+    margin: 0 !important; min-width: 0 !important; width: auto !important; max-height: 72vh !important; z-index: 1000 !important;
+    box-shadow: 0 -10px 40px rgba(0,20,45,.35), 0 0 0 100vmax rgba(0,20,45,.35) !important;   /* second shadow dims the page behind */
+    animation: sheetUp .28s var(--ease) both;
+  }
+  bt-filter-panel, bt-filter-panel .card-filter-panel { z-index: 1000 !important; }
+  bt-filter-panel .filter-combobox-option { min-height: 46px; font-size: 15px !important; }
+}
+@keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }

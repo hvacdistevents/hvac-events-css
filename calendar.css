@@ -143,3 +143,25 @@ bt-calendar-listing-main bt-event-list:not(:empty)::before {
 @media (prefers-reduced-motion: reduce) {
   .Day__date--today { animation: none !important; }
 }
+
+/* ---------- v6.1 phones: compact header (2 rows), scrolls away, calendar inset from edges ---------- */
+@media (max-width: 640px) {
+  bt-calendar-listing-main > header { position: relative !important; }
+  bt-calendar-listing-main .FilterPanel { padding: 10px 12px 12px !important; }
+  bt-calendar-listing-main .FilterPanel__filterPanel {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "logo switch" "search cat"; gap: 10px 8px; align-items: center;
+  }
+  bt-calendar-listing-main .FilterPanel__leftMost { display: contents !important; }
+  bt-calendar-listing-main .FilterPanel__leftMost::before { grid-area: logo; width: 130px; height: 32px; flex: none; }
+  bt-calendar-listing-main .FilterPanel__leftMost .ui-switcher { grid-area: switch; display: flex !important; align-items: center; gap: 2px; justify-self: end; }
+  bt-calendar-listing-main .ui-switcher.gt-mobile { display: none !important; }
+  bt-calendar-listing-main .SearchBoxContainer { grid-area: search; order: 0; max-width: none; min-width: 0; }
+  bt-calendar-listing-main .DropdownContainer { grid-area: cat; flex: none; }
+  bt-calendar-listing-main .DropdownSelector__toggle { width: auto; max-width: 150px; padding: 11px 30px 11px 14px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  bt-calendar-listing-main .DropdownSelector__menu { right: 0; left: auto; }
+  bt-calendar-listing-main .language-text { display: none !important; }
+  bt-calendar-listing-main .language-selector-button { min-width: 0 !important; padding: 0 8px !important; }
+  bt-calendar-listing-main main { padding-left: 10px !important; padding-right: 10px !important; box-sizing: border-box; }
+  bt-rich-calendar { margin-top: -70px; }
+  .DayEventList__eventItem { display: block !important; }
+}
