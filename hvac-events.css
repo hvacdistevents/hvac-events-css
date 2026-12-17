@@ -160,7 +160,7 @@ main::after { left: 24px; }
 
 /* filters stay reachable while scrolling */
 bt-filter-panel { position: sticky; top: 66px; z-index: 20; }
-.card-filter-panel { backdrop-filter: saturate(1.2) blur(6px); }
+/* (v7: blur removed - the panel is solid white, so it only cost scroll performance) */
 
 /* price: quiet, informative, no flash */
 .product-item__eventDetails > .product-item__price {
