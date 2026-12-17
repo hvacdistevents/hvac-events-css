@@ -96,3 +96,19 @@
   html body app-checkout .mat-horizontal-stepper-header { border:0 !important; outline:0 !important; padding:8px 6px !important; }
   html body app-checkout .mat-step-label-selected .mat-step-text-label { text-decoration:none !important; }
 }
+
+/* Tablets and small laptops: one column, summary under the breakouts, cards stacked */
+@media (max-width:1100px) {
+  html body bt-sessions .session-wrapper { flex-direction:column !important; align-items:stretch !important; gap:18px; }
+  html body bt-sessions .session-wrapper > * { width:100% !important; max-width:760px !important; margin-left:auto !important; margin-right:auto !important; flex:none !important; }
+  html body bt-sessions .summary-container { position:static !important; }
+  html body bt-attendee-sessions .event-row { grid-template-columns:1fr !important; grid-template-rows:auto auto auto !important; }
+  html body bt-attendee-sessions .event-row > .event-detail-block { grid-row:2 !important; grid-column:1 !important; grid-template-columns:1fr !important; padding:14px 16px 0 !important; }
+  html body bt-attendee-sessions .event-row > .event-action { grid-row:3 !important; grid-column:1 !important; padding:12px 16px 18px !important; width:100% !important; }
+  html body bt-attendee-sessions .event-row::after { grid-row:2/4 !important; }
+  html body bt-attendee-sessions .event-image,
+  html body bt-attendee-sessions .event-image bt-responsive-img { width:100% !important; max-width:520px; }
+  html body bt-attendee-sessions .event-image img { width:100% !important; height:auto !important; max-height:200px; }
+  html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008aHEAQ"])::before,
+  html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008X3EAI"])::before { white-space:normal !important; }
+}
