@@ -1217,3 +1217,22 @@ html body app-checkout:has(bt-sessions .null-texts):not(:has(bt-sessions .event-
 @media (max-width:599.98px) {
   html body bt-attendee-sessions:has(.null-texts) .mat-expansion-panel-header::after { position:static !important; display:inline-block; margin-top:12px; order:9; }
 }
+
+/* ~~~~~ v22: Lukjan (Silver + Coffee Break) and UGI (Vendor) sponsor cards ~~~~~ */
+/* Lukjan: showroom banner from hvacdist.com/r/brand-lukjan-metal-products, same treatment as the Daikin card */
+html body a.sponsor-item-container:has(img[src*="lukjan-logo"]) { display:block !important; padding:0 !important; }
+html body a.sponsor-item-container:has(img[src*="lukjan-logo"])::before { content:""; display:block; width:100%; aspect-ratio:1280/360; background:#07101f url("https://ddepotblobv4prod.blob.core.windows.net/pubimages/asset/976ed366-bb4b-4ea4-b8fa-7b5f1de84d4e/brand-lukjan-metal-products/luk-hero.jpg") center 40%/cover no-repeat; border-bottom:3px solid var(--amber); }
+html body a.sponsor-item-container:has(img[src*="lukjan-logo"]) .sponsor-info { justify-content:flex-start !important; padding:16px 24px !important; flex-wrap:wrap; }
+/* coffee break add-on badge next to the name */
+html body a.sponsor-item-container:has(img[src*="lukjan-logo"]) .sponsor-info h3::after { content:"\2615  Coffee Break Sponsor"; display:inline-block; margin-left:14px; padding:4px 10px; border-radius:999px; background:var(--amber); color:#06101f; font:600 11px/1.2 Inter,Arial,sans-serif; letter-spacing:.06em; vertical-align:middle; white-space:nowrap; }
+/* white knockout so the dark-ink logos read on the navy tile, like the white Daikin mark */
+html body img[src*="lukjan-logo"], html body img[src*="ugi.com"] { filter:brightness(0) invert(1) !important; }
+/* UGI: compact vendor card */
+html body a.sponsor-item-container:has(img[src*="ugi.com"]) .sponsor-info { justify-content:flex-start !important; padding:16px 24px !important; }
+html body a.sponsor-item-container:has(img[src*="ugi.com"]) .sponsor-profile-image { width:150px !important; }
+@media (max-width:600px) { html body a.sponsor-item-container:has(img[src*="lukjan-logo"]) .sponsor-info h3::after { display:block; margin:8px 0 0; width:max-content; } }
+/* sponsor detail pages sit on white: keep the original logo colors there */
+html body bt-event-sponsor-detail img[src*="lukjan-logo"], html body bt-event-sponsor-detail img[src*="ugi.com"] { filter:none !important; }
+/* Vendors group: Blackthorn renders only its built-in tiers, so vendors (UGI) sit in the untiered group with a blank header; label it here */
+html body bt-event-sponsors .bt-card.section.sponsors > h2.bt-card-header:empty { justify-content:flex-start !important; }
+html body bt-event-sponsors .bt-card.section.sponsors > h2.bt-card-header:empty::after { content:"Vendors"; }
