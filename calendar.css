@@ -1,6 +1,6 @@
 /* ==========================================================================
    HVAC Distributors | Blackthorn CALENDAR view (groupUi=Calendar)
-   Loaded by hvac-events.css via @import. Scoped to bt-calendar-listing-main so
+   Inlined into hvac-events.min.css by build.mjs. Scoped to bt-calendar-listing-main so
    the list view is untouched. Uses the same tokens as hvac-events.css.
    ========================================================================== */
 
@@ -122,30 +122,7 @@ bt-calendar-listing-main bt-event-list:not(:empty)::before {
   .Day { height: 96px; }
 }
 @media (max-width: 640px) {
-  bt-calendar-listing-main .FilterPanel { padding: 8px 12px !important; }
-  bt-calendar-listing-main .FilterPanel__leftMost::before { flex-basis: 130px; height: 32px; }
-  bt-calendar-listing-main .SearchBoxContainer { order: 3; flex: 1 1 100%; max-width: none; }
-  bt-calendar-listing-main .DropdownContainer { flex: 1 1 100%; }
-  bt-calendar-listing-main .DropdownSelector__toggle { width: 100%; text-align: left; }
-  bt-rich-calendar { margin-top: -36px; }
-  .Calendar__monthTitle { font-size: 22px !important; }
-  .Calendar__weekdayLabel { font-size: 10px !important; letter-spacing: .06em; }
-  /* phones: titles won't fit, so event days become dots and a tap shows the cards below */
-  .Day { height: 58px; }
-  .Day__header { justify-content: center; }
-  .Day__date { min-width: 30px; height: 30px; }
-  .DayEventList { flex-direction: row; justify-content: center; gap: 3px; }
-  .DayEventList__eventItem { width: 7px; height: 7px; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: var(--navy) !important; }
-  .DayEventList__eventItemCrop { display: none; }
-  bt-calendar-listing-main bt-event-list .list { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .Day__date--today { animation: none !important; }
-}
-
-/* ---------- v6.1 phones: compact header (2 rows), scrolls away, calendar inset from edges ---------- */
-@media (max-width: 640px) {
+  /* compact 2-row header (logo + buttons, then search + dropdown) that scrolls away; calendar inset from the edges */
   bt-calendar-listing-main > header { position: relative !important; }
   bt-calendar-listing-main .FilterPanel { padding: 10px 12px 12px !important; }
   bt-calendar-listing-main .FilterPanel__filterPanel {
@@ -155,13 +132,26 @@ bt-calendar-listing-main bt-event-list:not(:empty)::before {
   bt-calendar-listing-main .FilterPanel__leftMost::before { grid-area: logo; width: 130px; height: 32px; flex: none; }
   bt-calendar-listing-main .FilterPanel__leftMost .ui-switcher { grid-area: switch; display: flex !important; align-items: center; gap: 2px; justify-self: end; }
   bt-calendar-listing-main .ui-switcher.gt-mobile { display: none !important; }
-  bt-calendar-listing-main .SearchBoxContainer { grid-area: search; order: 0; max-width: none; min-width: 0; }
+  bt-calendar-listing-main .SearchBoxContainer { grid-area: search; order: 0; flex: 1 1 100%; max-width: none; min-width: 0; }
   bt-calendar-listing-main .DropdownContainer { grid-area: cat; flex: none; }
-  bt-calendar-listing-main .DropdownSelector__toggle { width: auto; max-width: 150px; padding: 11px 30px 11px 14px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  bt-calendar-listing-main .DropdownSelector__toggle { width: auto; max-width: 150px; text-align: left; padding: 11px 30px 11px 14px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   bt-calendar-listing-main .DropdownSelector__menu { right: 0; left: auto; }
   bt-calendar-listing-main .language-text { display: none !important; }
   bt-calendar-listing-main .language-selector-button { min-width: 0 !important; padding: 0 8px !important; }
   bt-calendar-listing-main main { padding-left: 10px !important; padding-right: 10px !important; box-sizing: border-box; }
   bt-rich-calendar { margin-top: -70px; }
-  .DayEventList__eventItem { display: block !important; }
+  .Calendar__monthTitle { font-size: 22px !important; }
+  .Calendar__weekdayLabel { font-size: 10px !important; letter-spacing: .06em; }
+  /* phones: titles won't fit, so event days become dots and a tap shows the cards below */
+  .Day { height: 58px; }
+  .Day__header { justify-content: center; }
+  .Day__date { min-width: 30px; height: 30px; }
+  .DayEventList { flex-direction: row; justify-content: center; gap: 3px; }
+  .DayEventList__eventItem { display: block !important; width: 7px; height: 7px; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: var(--navy) !important; }
+  .DayEventList__eventItemCrop { display: none; }
+  bt-calendar-listing-main bt-event-list .list { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Day__date--today { animation: none !important; }
 }
