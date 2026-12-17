@@ -1222,7 +1222,7 @@ html body bt-event-sponsors .bt-card.section.sponsors > h2.bt-card-header:empty:
 
 /* card: banner on top, logo + name + add-on badges below */
 html body a.sponsor-item-container { display:block !important; padding:0 !important; overflow:hidden; margin-bottom:18px; }
-html body a.sponsor-item-container::before { content:""; display:block; width:100%; aspect-ratio:1280/300; border-bottom:3px solid var(--amber);
+html body a.sponsor-item-container::before { content:""; display:var(--banner-show,none); width:100%; aspect-ratio:1280/300; border-bottom:3px solid var(--amber);
   background:var(--banner, radial-gradient(120% 140% at 85% 0%, rgba(140,195,238,.28), transparent 55%), linear-gradient(135deg,#031225,#00305a 55%,#0a3d78)) center var(--banner-y,45%)/cover no-repeat, #07101f; }
 html body a.sponsor-item-container .sponsor-info { display:flex !important; flex-wrap:wrap; align-items:center; justify-content:flex-start !important; gap:10px 0; padding:16px 24px !important; }
 html body a.sponsor-item-container .sponsor-profile-image img { filter:var(--logo-filter, brightness(0) invert(1)) !important; }
@@ -1268,13 +1268,14 @@ html body bt-event-sponsor-detail .sponsor-description a:hover { transform:trans
 
 /* ---------------------------------------------------------------------
    REGISTRY — one line per sponsor. Key = a unique piece of the logo URL.
-   --banner     url("…")            showroom/brand banner (omit for the HVAC default)
+   --banner     url("…")            showroom/brand banner; pair with --banner-show:block
+                                    (no banner = compact card; HVAC navy backdrop on the sponsor page)
    --banner-y   0%–100%             vertical crop of the banner (default 45%)
    --tier-line  "Gold Sponsor"      pill on the sponsor page (add-ons joined with ·)
    --addon-a/b  "Coffee Break Sponsor" / "AV Sponsor"   badges on the card
    --logo-filter none               keep logo colors on the card (default = white)
    --plate      #00305a             logo plate on the sponsor page (default white; use navy for white-only logos)
    --------------------------------------------------------------------- */
-html body :is(a.sponsor-item-container, bt-event-sponsor-detail):has(img[src*="daikin-logo"]) { --banner:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@f82112b/daikin-showroom-banner.webp"); --banner-y:50%; --tier-line:"Platinum Sponsor"; --plate:#00305a; }
-html body :is(a.sponsor-item-container, bt-event-sponsor-detail):has(img[src*="lukjan-logo"]) { --banner:url("https://ddepotblobv4prod.blob.core.windows.net/pubimages/asset/976ed366-bb4b-4ea4-b8fa-7b5f1de84d4e/brand-lukjan-metal-products/luk-hero.jpg"); --banner-y:40%; --tier-line:"Silver Sponsor \00B7  Coffee Break"; --addon-a:"Coffee Break Sponsor"; }
+html body :is(a.sponsor-item-container, bt-event-sponsor-detail):has(img[src*="daikin-logo"]) { --banner:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@f82112b/daikin-showroom-banner.webp"); --banner-show:block; --banner-y:50%; --tier-line:"Platinum Sponsor"; --plate:#00305a; }
+html body :is(a.sponsor-item-container, bt-event-sponsor-detail):has(img[src*="lukjan-logo"]) { --banner:url("https://ddepotblobv4prod.blob.core.windows.net/pubimages/asset/976ed366-bb4b-4ea4-b8fa-7b5f1de84d4e/brand-lukjan-metal-products/luk-hero.jpg"); --banner-show:block; --banner-y:40%; --tier-line:"Silver Sponsor \00B7  Coffee Break"; --addon-a:"Coffee Break Sponsor"; }
 html body :is(a.sponsor-item-container, bt-event-sponsor-detail):has(img[src*="ugi.com"]) { --tier-line:"Vendor \00B7  Exhibit Table"; }
