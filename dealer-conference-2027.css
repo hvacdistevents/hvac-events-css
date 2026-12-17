@@ -1025,3 +1025,7 @@ html body bt-event-faq .faq-item-header { padding:14px 16px !important; }
 html body bt-event-faq .faq-item-header .item-question,
 html body bt-event-faq .faq-item-header .item-question * { font:600 15.5px/1.4 Roboto,sans-serif !important; color:var(--navy-ink) !important; }
 html body bt-event-faq .faq-item :is(.item-answer, .faq-item-answer, .faq-item-body) { padding:0 16px 16px !important; font:400 15px/1.6 Roboto,sans-serif; color:var(--ink); }
+html body bt-event-faq .container :is(.bt-card, ul.faq-content-list, li.faq-list-item, section.faq-content, .faq-category, .mat-elevation-z2) { box-shadow:none !important; border:0 !important; background:transparent !important; padding-left:0 !important; padding-right:0 !important; }
+html body bt-event-faq .faq-item-content { padding:0 16px 16px !important; }
+html body bt-event-faq .faq-item-content .content,
+html body bt-event-faq .faq-item-content .content * { font:400 15px/1.6 Roboto,sans-serif !important; color:var(--ink) !important; }
