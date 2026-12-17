@@ -1245,7 +1245,7 @@ html body bt-event-sponsor-detail header.appbar { background:linear-gradient(90d
 html body bt-event-sponsor-detail header.appbar h1 { color:#fff !important; font:600 18px/1.2 Oswald,sans-serif !important; letter-spacing:.14em; text-transform:uppercase; }
 html body bt-event-sponsor-detail header.appbar .back-button, html body bt-event-sponsor-detail header.appbar .material-icons { color:#fff !important; }
 html body bt-event-sponsor-detail main.main { max-width:1040px !important; margin:0 auto !important; padding:8px 0 48px !important; }
-html body bt-event-sponsor-detail .cover-image { position:relative; overflow:hidden; border-radius:18px; aspect-ratio:1280/400; min-height:240px; padding:0 !important; margin:0 0 22px !important; max-width:none !important; width:100% !important; box-shadow:0 18px 40px rgba(0,30,60,.28);
+html body bt-event-sponsor-detail .cover-image { position:relative; overflow:hidden; border-radius:18px; aspect-ratio:var(--hero-ratio,1280/190); min-height:160px; padding:0 !important; margin:0 0 22px !important; max-width:none !important; width:100% !important; box-shadow:0 18px 40px rgba(0,30,60,.28);
   background:var(--banner, radial-gradient(120% 140% at 85% 0%, rgba(140,195,238,.28), transparent 55%), linear-gradient(135deg,#031225,#00305a 55%,#0a3d78)) center var(--banner-y,45%)/cover no-repeat, #07101f !important; border:0 !important; }
 html body bt-event-sponsor-detail .cover-image::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(3,18,37,0) 35%,rgba(3,18,37,.85)); pointer-events:none; }
 html body bt-event-sponsor-detail .cover-image bt-responsive-img { position:absolute !important; z-index:2; left:24px; bottom:24px; width:230px !important; height:84px !important; padding:12px 16px; background:var(--plate,#fff); border-radius:12px; box-shadow:0 8px 22px rgba(0,0,0,.3); display:flex !important; }
@@ -1268,7 +1268,7 @@ html body bt-event-sponsor-detail .sponsor-description a:hover { transform:trans
 
 /* ---------------------------------------------------------------------
    REGISTRY — one line per sponsor. Key = a unique piece of the logo URL.
-   --banner     url("…")            showroom/brand banner; pair with --banner-show:block
+   --banner     url("…")            showroom/brand banner; pair with --banner-show:block; --hero-ratio:1280/400
                                     (no banner = compact card; HVAC navy backdrop on the sponsor page)
    --banner-y   0%–100%             vertical crop of the banner (default 45%)
    --tier-line  "Gold Sponsor"      pill on the sponsor page (add-ons joined with ·)
@@ -1276,6 +1276,6 @@ html body bt-event-sponsor-detail .sponsor-description a:hover { transform:trans
    --logo-filter none               keep logo colors on the card (default = white)
    --plate      #00305a             logo plate on the sponsor page (default white; use navy for white-only logos)
    --------------------------------------------------------------------- */
-html body :is(a.sponsor-item-container, bt-event-sponsor-detail):has(img[src*="daikin-logo"]) { --banner:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@f82112b/daikin-showroom-banner.webp"); --banner-show:block; --banner-y:50%; --tier-line:"Platinum Sponsor"; --plate:#00305a; }
-html body :is(a.sponsor-item-container, bt-event-sponsor-detail):has(img[src*="lukjan-logo"]) { --banner:url("https://ddepotblobv4prod.blob.core.windows.net/pubimages/asset/976ed366-bb4b-4ea4-b8fa-7b5f1de84d4e/brand-lukjan-metal-products/luk-hero.jpg"); --banner-show:block; --banner-y:40%; --tier-line:"Silver Sponsor \00B7  Coffee Break"; --addon-a:"Coffee Break Sponsor"; }
+html body :is(a.sponsor-item-container, bt-event-sponsor-detail):has(img[src*="daikin-logo"]) { --banner:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@f82112b/daikin-showroom-banner.webp"); --banner-show:block; --hero-ratio:1280/400; --banner-y:50%; --tier-line:"Platinum Sponsor"; --plate:#00305a; }
+html body :is(a.sponsor-item-container, bt-event-sponsor-detail):has(img[src*="lukjan-logo"]) { --banner:url("https://ddepotblobv4prod.blob.core.windows.net/pubimages/asset/976ed366-bb4b-4ea4-b8fa-7b5f1de84d4e/brand-lukjan-metal-products/luk-hero.jpg"); --banner-show:block; --hero-ratio:1280/400; --banner-y:40%; --tier-line:"Silver Sponsor \00B7  Coffee Break"; --addon-a:"Coffee Break Sponsor"; }
 html body :is(a.sponsor-item-container, bt-event-sponsor-detail):has(img[src*="ugi.com"]) { --tier-line:"Vendor \00B7  Exhibit Table"; }
