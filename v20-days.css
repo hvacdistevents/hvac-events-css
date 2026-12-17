@@ -26,7 +26,7 @@ html body bt-cart .tickets-content::before {
   content:"Which days are you coming?"; display:block; margin:0 0 4px; font:700 26px/1.15 Oswald,sans-serif; color:var(--navy-ink);
 }
 html body bt-cart .tickets-content::after {
-  content:"Most dealers come for both days. Set Qty to the number of people on each pass. Friday passes pick their breakouts next; Thursday-only passes skip that step.";
+  content:"Most dealers come for both days. Set Qty to the number of people on each pass. Friday passes pick their breakouts next; Thursday-only passes have nothing to pick.";
   display:block; order:-1; margin:0 0 14px; font:400 14.5px/1.55 Roboto,sans-serif; color:var(--muted);
 }
 html body bt-cart .tickets-content { display:flex; flex-direction:column; }
@@ -47,3 +47,18 @@ html body bt-cart .cart-item .description { margin:14px 0 14px !important; paddi
 html body bt-cart .cart-item .description .content, html body bt-cart .cart-item .description bt-rich-text { min-height:0 !important; height:auto !important; padding:0 !important; }
 html body bt-cart .cart-item .description .content p { margin:0 !important; }
 html body bt-cart .cart-item .ticket-count-wrapper { margin-bottom:16px !important; }
+
+/* v20.4 Thursday-only attendee on the Breakouts step (Blackthorn still shows the step, with no sessions) */
+html body bt-attendee-sessions:has(.null-texts) .attendee-title .ticket-title::after { content:"Thursday, March 11  \00B7  No breakouts"; }
+html body bt-attendee-sessions:has(.null-texts) .attendee-title::before { content:"You're all set for Thursday."; }
+html body bt-attendee-sessions:has(.null-texts) .attendee-title .attendee-name::before { content:"Pass for "; }
+html body bt-attendee-sessions:has(.null-texts) .attendee-title::after { content:"Breakouts happen Friday morning, so there's nothing to pick on a Thursday-only pass. Want Friday too? Go back and switch to the Both Days pass."; }
+html body bt-attendee-sessions:has(.null-texts) .mat-expansion-panel-header::after { content:"\2713  Nothing to pick" !important; background:rgba(201,163,91,.22) !important; border-color:var(--amber) !important; }
+html body bt-attendee-sessions .null-texts { font-size:0 !important; margin:0 !important; padding:18px 24px !important; }
+html body bt-attendee-sessions .null-texts::after { content:"Tap Next to confirm your registration."; font:500 15px/1.5 Roboto,sans-serif; color:var(--navy-ink); }
+html body app-checkout:has(bt-sessions .null-texts):not(:has(bt-sessions .event-row)) mat-step-header[aria-posinset="2"] .mat-step-text-label { font-size:0 !important; }
+html body app-checkout:has(bt-sessions .null-texts):not(:has(bt-sessions .event-row)) mat-step-header[aria-posinset="2"] .mat-step-text-label::after { content:"No breakouts" !important; font-size:12px; letter-spacing:.18em; }
+html body app-checkout:has(bt-sessions .null-texts):not(:has(bt-sessions .event-row)) .bottom-checkout-bar::before { content:"Thursday only: no breakouts to pick. Tap Next to confirm." !important; }
+@media (max-width:599.98px) {
+  html body bt-attendee-sessions:has(.null-texts) .mat-expansion-panel-header::after { position:static !important; display:inline-block; margin-top:12px; order:9; }
+}
