@@ -996,3 +996,5 @@ html body bt-event-attendeelink-main a.container.product-item .product-item__dat
 html body bt-event-attendeelink-main a.container.product-item .product-item__dateTime::after { content:" to Fri, Mar 12, 1:30 PM"; }
 html body bt-event-attendeelink-main a.container.product-item .product-item__dateTime--mobile { display:none !important; }
 html body bt-event-attendeelink-main a.container.product-item .product-item__venue { display:block; margin-top:2px; }
+html body app-checkout mat-step-header[aria-posinset="3"] .mat-step-label:empty::after { content:"Confirm"; font:600 12px/1 Oswald,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+html body bt-order-success-failure h1:focus, html body bt-order-success-failure h1:focus-visible { outline:none !important; }
