@@ -1106,7 +1106,8 @@ html body bt-event-attendeelink-cancellation .action-button * { color:inherit !i
     content:"Breakout details"; font:600 12px/1 Oswald,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--navy-ink);
   }
   html body bt-attendee-sessions .session-details-wrapper .session-image,
-  html body bt-attendee-sessions .session-details-wrapper .session-image * { width:100% !important; max-width:100% !important; }
+  html body bt-attendee-sessions .session-details-wrapper .session-image * { width:100% !important; max-width:100% !important; height:auto !important; min-height:0 !important; }
+  html body bt-attendee-sessions .session-details-wrapper .session-image { display:block !important; margin-bottom:14px !important; }
   html body bt-attendee-sessions .session-details-wrapper .session-image img {
     height:auto !important; max-height:170px !important; aspect-ratio:2000/760; object-fit:cover !important; border-radius:12px !important;
   }
