@@ -587,3 +587,165 @@ html body .bt-tab-link[href$="/sessions"], html body .bt-tab-link[href$="/speake
 html body .bt-tab-link[href$="/sessions"]::after, html body .bt-tab-link[href$="/speakers"]::after { font:600 12px/1 Oswald,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
 html body .bt-tab-link[href$="/sessions"]::after { content:"Sessions"; }
 html body .bt-tab-link[href$="/speakers"]::after { content:"Presenters"; }
+
+/* ~~~~~ v17 (Dec 17): registration flow. Clears the fixed top bar, real stepper, and the Breakouts step as a "build your Friday" page.
+   Block A = AI Part 1, Amana Advantage, Winning the Talent War. Block B = AI Part 2, Ductless Design Pro, Scaling Your Empire.
+   Rows are matched by their Blackthorn session Id (button data-testid ends with it), so wording, speakers and states stay tied to the right room. ~~~~~ */
+
+/* 1. Layout: content starts below the 56px fixed top bar; cart gets a real two-column layout */
+html body bt-cart main.main.content-container, html body app-checkout main.main.content-container { padding:72px 0 130px !important; }
+html body bt-cart main.main.content-container { display:grid !important; grid-template-columns:minmax(0,1fr) 340px; gap:28px; width:var(--wrap) !important; margin:0 auto !important; align-items:start; }
+html body bt-cart .tickets-content, html body bt-cart .tickets-content .card-wrapper { margin:0 !important; width:auto !important; max-width:none !important; flex:none !important; }
+html body bt-cart .tickets-content .bt-card.cart-item { width:100% !important; box-sizing:border-box; }
+html body:has(bt-cart) .bottom-checkout-bar::before { content:"Next: your details, then pick your Friday breakouts."; position:absolute; left:max(24px, calc(50vw - 560px)); top:50%; transform:translateY(-50%); font:500 13px/1.35 Roboto,sans-serif; color:var(--navy-ink); }
+@media (max-width:700px) { html body:has(bt-cart) .bottom-checkout-bar::before { display:none; } }
+html body bt-cart .summary-container { position:sticky; top:80px; width:auto !important; }
+html body .appbar .appbar-title, html body .appbar .appbar-title *, html body .appbar .back-button, html body .appbar .back-button * { color:#fff !important; }
+
+/* 2. Stepper: numbered gold-ringed steps on a dashed track; step 2 reads "Breakouts" */
+html body app-checkout .mat-horizontal-stepper-header-container { padding:6px 0 4px; }
+html body app-checkout .mat-horizontal-stepper-header { padding:10px 18px !important; height:auto !important; }
+html body app-checkout .mat-step-icon { width:34px !important; height:34px !important; background:#fff !important; color:var(--navy) !important; border:2px solid var(--line); box-sizing:border-box; font:600 14px/1 Oswald,sans-serif !important; transition:all .35s var(--ease); }
+html body app-checkout .mat-step-icon-selected, html body app-checkout .mat-step-icon-state-edit, html body app-checkout .mat-step-icon-state-done { background:linear-gradient(135deg,var(--navy),#0a63b0) !important; color:#fff !important; border-color:var(--amber) !important; box-shadow:0 0 0 5px rgba(212,175,106,.22); }
+html body app-checkout .mat-step-text-label { font:600 12px/1.2 Oswald,sans-serif !important; letter-spacing:.18em; text-transform:uppercase; color:var(--muted) !important; }
+html body app-checkout .mat-step-label-selected .mat-step-text-label { color:var(--navy-ink) !important; }
+html body app-checkout .mat-stepper-horizontal-line { border-top:2px dashed #c9d6e4 !important; }
+html body app-checkout mat-step-header[aria-posinset="2"] .mat-step-text-label { font-size:0 !important; letter-spacing:0; }
+html body app-checkout mat-step-header[aria-posinset="2"] .mat-step-text-label::after { content:"Breakouts"; font-size:12px; letter-spacing:.18em; }
+
+/* 3. Breakouts page shell */
+html body bt-attendee-sessions .mat-expansion-panel { border-radius:22px !important; overflow:hidden; background:#fff !important; border:1px solid var(--line); box-shadow:0 22px 50px rgba(0,30,60,.14) !important; animation:cartIn .6s var(--ease) both; }
+html body bt-attendee-sessions .mat-expansion-panel-body { padding:8px 28px 30px !important; }
+html body bt-attendee-sessions .sessions-wrapper > .date-title, html body bt-attendee-sessions .sessions-wrapper > mat-divider, html body bt-attendee-sessions .sessions-wrapper > .row { display:none !important; }
+
+/* 3d. Summary card: "(n) Trainings" reads as breakouts */
+html body app-checkout .summary-container .session-count-text { font-size:0 !important; display:flex; align-items:center; gap:10px; }
+html body app-checkout .summary-container .session-count-text::before { content:"Breakouts saved"; font:600 12px/1 Oswald,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--amber) !important; }
+html body app-checkout:has(bt-sessions):has(button[aria-label="remove"]) .summary-container .session-count-text::before { content:"1 breakout saved"; }
+html body app-checkout:has(bt-sessions):has(button[aria-label="remove"][data-testid$="a7Vjy00000008aHEAQ"], button[aria-label="remove"][data-testid$="a7Vjy0000000C4PEAU"], button[aria-label="remove"][data-testid$="a7Vjy00000008VREAY"]):has(button[aria-label="remove"][data-testid$="a7Vjy00000008X3EAI"], button[aria-label="remove"][data-testid$="a7Vjy0000000C61EAE"], button[aria-label="remove"][data-testid$="a7Vjy00000008btEAA"]) .summary-container .session-count-text::before { content:"2 breakouts saved"; }
+html body app-checkout .summary-container .session-count-text .expand-link-wrapper, html body app-checkout .summary-container .session-count-text .expand-link-wrapper * { font-size:11px !important; }
+html body app-checkout .summary-container .session-count-text .expand-arrow { font-size:18px !important; }
+
+/* 3a. Hero: airflow streaks drifting behind the headline (the panel header, made non-collapsible) */
+html body bt-attendee-sessions .mat-expansion-panel-header { position:relative; isolation:isolate; overflow:hidden; height:auto !important; min-height:0 !important; padding:34px 36px 30px !important; background:linear-gradient(120deg,#031225 0%,#00305a 55%,#0a3d78 100%) !important; pointer-events:none; border-radius:0 !important; }
+html body bt-attendee-sessions .mat-expansion-panel-header::before { content:""; position:absolute; top:0; left:0; width:300%; height:100%; z-index:-1; background:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@7df7a2a/flow-a-2027.jpg") 0 0/100% 112% no-repeat; opacity:.55; mix-blend-mode:screen; animation:afFlowA 90s linear infinite; pointer-events:none; }
+html body bt-attendee-sessions .mat-expansion-indicator { display:none !important; }
+html body bt-attendee-sessions .mat-content { overflow:visible !important; margin:0 !important; }
+html body bt-attendee-sessions .attendee-title { display:flex !important; flex-direction:column; align-items:flex-start !important; text-align:left !important; gap:0; margin:0 !important; width:100%; }
+html body bt-attendee-sessions .attendee-title .ticket-title { order:1; font-size:0 !important; line-height:0 !important; margin:0 !important; }
+html body bt-attendee-sessions .attendee-title .ticket-title::after { content:"Friday, March 12  \00B7  Breakout sessions"; display:block; font:600 12px/1 Oswald,sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--amber); white-space:pre; }
+html body bt-attendee-sessions .attendee-title::before { content:"Build your Friday."; order:2; margin:12px 0 6px; font:700 clamp(28px,3.4vw,40px)/1.05 Oswald,sans-serif; letter-spacing:.01em; color:#fff; }
+html body bt-attendee-sessions .attendee-title .attendee-name { order:3; margin:0 0 14px !important; font:500 14px/1.3 Roboto,sans-serif !important; color:var(--sky) !important; }
+html body bt-attendee-sessions .attendee-title .attendee-name::before { content:"Saving seats for "; color:rgba(255,255,255,.7); }
+html body bt-attendee-sessions .attendee-title::after { content:"Two breakout blocks, three rooms each. Staying for the whole morning? Pick one session in each block and we\2019 ll hold your seat in that room. You can change your picks any time from your confirmation email."; order:4; max-width:640px; font:400 15px/1.6 Roboto,sans-serif; color:#dbe7f3; }
+
+/* 3b. Live progress pill (pure CSS: reacts to which sessions are added) */
+html body bt-attendee-sessions .mat-expansion-panel-header::after { content:"0 of 2 blocks picked"; position:absolute; top:30px; right:32px; padding:9px 16px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); font:600 12px/1 Oswald,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#fff; backdrop-filter:blur(6px); transition:all .4s var(--ease); }
+html body bt-sessions:has(button[aria-label="remove"][data-testid$="a7Vjy00000008aHEAQ"], button[aria-label="remove"][data-testid$="a7Vjy0000000C4PEAU"], button[aria-label="remove"][data-testid$="a7Vjy00000008VREAY"]) bt-attendee-sessions .mat-expansion-panel-header::after { content:"A \2713   Now pick Breakout B"; background:rgba(212,175,106,.18); border-color:var(--amber); }
+html body bt-sessions:has(button[aria-label="remove"][data-testid$="a7Vjy00000008X3EAI"], button[aria-label="remove"][data-testid$="a7Vjy0000000C61EAE"], button[aria-label="remove"][data-testid$="a7Vjy00000008btEAA"]) bt-attendee-sessions .mat-expansion-panel-header::after { content:"B \2713   Now pick Breakout A"; background:rgba(212,175,106,.18); border-color:var(--amber); }
+html body bt-sessions:has(button[aria-label="remove"][data-testid$="a7Vjy00000008aHEAQ"], button[aria-label="remove"][data-testid$="a7Vjy0000000C4PEAU"], button[aria-label="remove"][data-testid$="a7Vjy00000008VREAY"]):has(button[aria-label="remove"][data-testid$="a7Vjy00000008X3EAI"], button[aria-label="remove"][data-testid$="a7Vjy0000000C61EAE"], button[aria-label="remove"][data-testid$="a7Vjy00000008btEAA"]) bt-attendee-sessions .mat-expansion-panel-header::after { content:"\2713  You\2019 re set for Friday"; background:linear-gradient(90deg,#d4af6a,#f0d79a); border-color:#f0d79a; color:#0b2540; box-shadow:0 0 0 6px rgba(212,175,106,.2); }
+
+/* 3c. Block headers above the first room of each block */
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008aHEAQ"])::before, html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008X3EAI"])::before { grid-column:1/-1; grid-row:1; display:flex; align-items:baseline; gap:14px; margin:18px 0 6px; padding:0 0 10px; border-bottom:2px solid var(--line); font:700 22px/1 Oswald,sans-serif; letter-spacing:.04em; color:var(--navy-ink); white-space:pre; }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008aHEAQ"])::before { content:"Breakout A    10:30\2013 11:15 AM  \00B7  choose one"; }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008X3EAI"])::before { content:"Breakout B    11:30 AM\2013 12:15 PM  \00B7  choose one"; margin-top:34px; }
+
+/* 4. Room cards */
+html body bt-attendee-sessions .event-row { display:grid !important; grid-template-columns:minmax(0,1fr) 176px; grid-template-rows:auto auto; align-items:center; column-gap:22px; position:relative; margin:0 0 14px !important; padding:0 !important; background:none !important; border:0 !important; }
+html body bt-attendee-sessions .event-row > .event-detail-block, html body bt-attendee-sessions .event-row > .event-action { position:relative; z-index:1; }
+html body bt-attendee-sessions .event-row > .event-detail-block { display:grid !important; grid-template-columns:200px minmax(0,1fr); gap:18px; align-items:start; padding:16px 0 16px 16px; }
+html body bt-attendee-sessions .event-row > .event-action { padding:16px 18px 16px 0; display:flex !important; flex-direction:column; align-items:stretch; gap:8px; }
+/* card surface drawn behind both columns (the ::before is taken by block headers) */
+html body bt-attendee-sessions .event-row::after { content:""; grid-row:2; grid-column:1/-1; align-self:stretch; justify-self:stretch; border-radius:18px; background:linear-gradient(135deg,#fff 0%,#f5f9fd 100%); border:1px solid var(--line); box-shadow:0 8px 22px rgba(0,40,80,.07); transition:all .35s var(--ease); z-index:0; }
+html body bt-attendee-sessions .event-row > .event-detail-block { grid-row:2; grid-column:1; }
+html body bt-attendee-sessions .event-row > .event-action { grid-row:2; grid-column:2; }
+html body bt-attendee-sessions .event-row:hover::after { box-shadow:0 16px 34px rgba(0,40,80,.14); border-color:#bcd0e4; }
+html body bt-attendee-sessions .event-image, html body bt-attendee-sessions .event-image bt-responsive-img { position:relative; display:block !important; width:200px !important; height:auto !important; }
+html body bt-attendee-sessions .event-image img { width:200px !important; height:auto !important; aspect-ratio:2000/760; object-fit:cover !important; border-radius:12px !important; box-shadow:0 6px 16px rgba(0,30,60,.18); transition:transform .4s var(--ease), filter .4s; }
+html body bt-attendee-sessions .event-row:hover .event-image img { transform:scale(1.02); }
+html body bt-attendee-sessions .event-details { display:flex !important; flex-direction:column; align-items:flex-start; gap:6px; min-width:0; }
+html body bt-attendee-sessions .event-details .session-title { order:0; }
+html body bt-attendee-sessions .event-details .session-name { font:600 18px/1.25 Oswald,sans-serif !important; letter-spacing:.01em; color:var(--navy-ink) !important; }
+html body bt-attendee-sessions .event-details .session-overlap-badge { order:1; }
+html body bt-attendee-sessions .event-details > .row { order:2; margin:0 !important; }
+html body bt-attendee-sessions .event-details .session-price { display:none !important; }
+html body bt-attendee-sessions .event-details .session-time { font:500 12.5px/1 Roboto,sans-serif !important; color:var(--muted) !important; }
+html body bt-attendee-sessions .event-details .clear { display:none; }
+html body bt-attendee-sessions .event-details .show-details-link { order:5; padding:0 !important; font:600 12px/1 Oswald,sans-serif !important; letter-spacing:.12em; text-transform:uppercase; color:var(--navy) !important; }
+html body bt-attendee-sessions .event-details { width:100% !important; box-sizing:border-box; padding-right:6px; }
+html body bt-attendee-sessions .event-details > .ng-trigger-expandIn { order:5; width:100%; padding-top:4px; }
+html body bt-attendee-sessions .event-details .content p, html body bt-attendee-sessions .event-details .content p * { font-size:14px !important; line-height:1.6 !important; margin:0 0 8px !important; color:var(--ink); }
+html body bt-attendee-sessions .event-details .session-description .content p:first-child, html body bt-attendee-sessions .event-details .session-description .content p:first-child * { font-size:14.5px !important; line-height:1.6 !important; }
+html body bt-attendee-sessions .event-details .content p strong { color:var(--navy) !important; }
+html body bt-attendee-sessions .event-details .speaker-wrapper { display:none !important; }
+html body bt-attendee-sessions .event-details .show-details-link { order:6 !important; }
+/* presenter line with headshot (::before) and who it is for (::after) */
+html body bt-attendee-sessions .event-details::before { order:3; content:""; display:block; min-height:40px; padding:2px 0 0 50px; background-repeat:no-repeat; background-position:0 0; background-size:40px 40px; white-space:pre-line; font:600 13px/1.35 Roboto,sans-serif; color:var(--navy-ink); }
+html body bt-attendee-sessions .event-details::after { order:4; content:""; display:block; padding:7px 12px; border-radius:10px; background:#eef4fb; font:400 12.5px/1.45 Roboto,sans-serif; color:var(--ink); }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008aHEAQ"]) .event-details::before, html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008X3EAI"]) .event-details::before { content:"Brian Piper\A Author, keynote speaker and AI consultant"; background-image:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/brian-piper.jpg"); }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy0000000C4PEAU"]) .event-details::before, html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy0000000C61EAE"]) .event-details::before { content:"Alicia Centeno\A Amana Brand Dealer Development Manager, Daikin"; background-image:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/alicia-centeno.jpg"); }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008VREAY"]) .event-details::before { content:"Andrew Lane & Kent Keller\A MANTEC workforce and business advisors"; padding-left:78px; background-image:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/andrew-lane.jpg"),url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/kent-keller.jpg"); background-position:0 0,28px 0; background-size:40px 40px,40px 40px; }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008btEAA"]) .event-details::before { content:"Dillon Caraway\A Senior Loan Officer, Service Contractors, Live Oak Bank"; background-image:url("https://cdn.jsdelivr.net/gh/hvacdistevents/hvac-events-css@fd27692/dillon-caraway.jpg"); }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008aHEAQ"]) .event-details::after { content:"Who it\2019 s for: Owners, office managers and anyone who handles marketing or customer communication."; }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy0000000C4PEAU"]) .event-details::after { content:"Who it\2019 s for: Owners, sales managers and anyone who sells or buys Amana equipment."; }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008VREAY"]) .event-details::after { content:"Who it\2019 s for: Owners, service managers and anyone who hires or leads technicians."; }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008X3EAI"]) .event-details::after { content:"Who it\2019 s for: Anyone who sat in on Part 1, plus owners and managers already trying AI who want to get more out of it."; }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy0000000C61EAE"]) .event-details::after { content:"Who it\2019 s for: Owners, sales managers, and ductless sellers and installers."; }
+html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008btEAA"]) .event-details::after { content:"Who it\2019 s for: Owners thinking about growth, succession or a sale in the next few years."; }
+html body bt-attendee-sessions .event-row .event-details::before { border-radius:0; }
+html body bt-attendee-sessions .event-details::before { -webkit-mask:none; }
+
+/* 5. Actions: Add = "Save my seat"; added = gold "Seat saved"; hover reveals remove */
+html body bt-attendee-sessions .event-action .action-checkbox { display:none !important; }
+html body bt-attendee-sessions .event-action button.session-action-btn, html body bt-attendee-sessions .event-action button[aria-label="remove"] { width:100% !important; height:48px !important; border-radius:999px !important; font:600 13px/1 Oswald,sans-serif !important; letter-spacing:.14em; text-transform:uppercase; transition:all .3s var(--ease) !important; }
+html body bt-attendee-sessions .event-action button.session-action-btn:not([aria-label="remove"]):not([aria-disabled="true"]) { background:linear-gradient(90deg,var(--navy),#0a63b0) !important; color:#fff !important; border:0 !important; box-shadow:0 8px 18px rgba(0,73,135,.28) !important; }
+html body bt-attendee-sessions .event-action button.session-action-btn:not([aria-label="remove"]):not([aria-disabled="true"]):hover { transform:translateY(-2px); box-shadow:0 12px 24px rgba(0,73,135,.38) !important; }
+html body bt-attendee-sessions .event-action button.session-action-btn:not([aria-label="remove"]) .capitalize { font-size:0 !important; }
+html body bt-attendee-sessions .event-action button.session-action-btn:not([aria-label="remove"]) .capitalize::after { content:"Save my seat"; font-size:12.5px; text-transform:uppercase; }
+html body bt-attendee-sessions .event-action button[aria-label="remove"] { background:linear-gradient(90deg,#c9a45c,#ecd394) !important; color:#0b2540 !important; border:0 !important; box-shadow:0 0 0 5px rgba(212,175,106,.22) !important; animation:seatPop .5s var(--ease) both; }
+html body bt-attendee-sessions .event-action button[aria-label="remove"] .added-text { font-size:0 !important; }
+html body bt-attendee-sessions .event-action button[aria-label="remove"] .added-text::after { content:"\2713  Seat saved"; font-size:12.5px; }
+html body bt-attendee-sessions .event-action button[aria-label="remove"]:hover { background:#fff !important; color:#b42318 !important; box-shadow:inset 0 0 0 2px #f1c2bd !important; }
+html body bt-attendee-sessions .event-action button[aria-disabled="true"] { background:#eef2f6 !important; color:#97a3b2 !important; border:1px dashed #c9d3df !important; box-shadow:none !important; }
+html body bt-attendee-sessions .event-action button.session-action-btn[aria-disabled="true"]:not([aria-label="remove"]) .capitalize::after { content:"Block taken"; font-size:12px; text-transform:uppercase; }
+@keyframes seatPop { 0% { transform:scale(.94); } 60% { transform:scale(1.04); } 100% { transform:none; } }
+
+html body bt-attendee-sessions .event-action button { white-space:nowrap !important; letter-spacing:.1em !important; padding:0 12px !important; }
+html body bt-attendee-sessions .event-action button[aria-disabled="true"] { cursor:not-allowed; }
+
+/* 6. Card states: picked = gold frame + ribbon on the artwork; other rooms in that block = quiet */
+html body bt-attendee-sessions .event-row:has(button[aria-label="remove"])::after { border:2px solid var(--amber); background:linear-gradient(135deg,#fffaf0 0%,#fdf3dc 100%); box-shadow:0 14px 34px rgba(180,140,60,.22); }
+html body bt-attendee-sessions .event-row:has(button[aria-label="remove"]) .event-image::after { content:"\2713  Your seat"; position:absolute; top:10px; left:10px; padding:6px 10px; border-radius:999px; background:#0b2540; color:#f0d79a; font:600 11px/1 Oswald,sans-serif; letter-spacing:.14em; text-transform:uppercase; box-shadow:0 4px 12px rgba(0,0,0,.3); animation:seatPop .5s var(--ease) both; }
+html body bt-attendee-sessions .event-row:has(.session-overlap-badge) > .event-detail-block { opacity:.55; }
+html body bt-attendee-sessions .event-row:has(.session-overlap-badge) .event-image img { filter:grayscale(.7); }
+html body bt-attendee-sessions .session-overlap-badge { font-size:0 !important; }
+html body bt-attendee-sessions .session-overlap-badge::after { content:"You already picked a session in this block"; display:inline-block; padding:4px 10px; border-radius:999px; background:#fdf3dc; color:#7a5a1c; font:600 11px/1.2 Roboto,sans-serif; }
+
+/* 7. Bottom bar: a nudge that changes with the picks */
+html body app-checkout:has(bt-sessions) .bottom-checkout-bar::before { content:"Staying all morning? Pick one session in each block so we can hold your seat."; position:absolute; left:max(24px, calc(50vw - 560px)); top:50%; transform:translateY(-50%); max-width:calc(100vw - 420px); font:500 13px/1.35 Roboto,sans-serif; color:var(--navy-ink); }
+html body app-checkout:has(bt-sessions):has(button[aria-label="remove"]) .bottom-checkout-bar::before { content:"Nice. Pick the other block too if you\2019 re staying, then continue."; }
+html body app-checkout:has(bt-sessions):has(button[aria-label="remove"][data-testid$="a7Vjy00000008aHEAQ"], button[aria-label="remove"][data-testid$="a7Vjy0000000C4PEAU"], button[aria-label="remove"][data-testid$="a7Vjy00000008VREAY"]):has(button[aria-label="remove"][data-testid$="a7Vjy00000008X3EAI"], button[aria-label="remove"][data-testid$="a7Vjy0000000C61EAE"], button[aria-label="remove"][data-testid$="a7Vjy00000008btEAA"]) .bottom-checkout-bar::before { content:"\2713  Both breakouts saved. You can change them later from your confirmation email."; color:#7a5a1c; font-weight:600; }
+
+/* 8. Phones and tablets */
+@media (max-width:900px) {
+  html body bt-cart main.main.content-container { grid-template-columns:1fr; }
+  html body bt-cart .summary-container { position:static; }
+  html body bt-attendee-sessions .event-row > .event-detail-block { grid-template-columns:1fr; }
+  html body bt-attendee-sessions .event-image, html body bt-attendee-sessions .event-image bt-responsive-img, html body bt-attendee-sessions .event-image img { width:100% !important; }
+}
+@media (max-width:700px) {
+  html body bt-cart main.main.content-container, html body app-checkout main.main.content-container { padding-top:64px !important; }
+  html body bt-attendee-sessions .mat-expansion-panel-body { padding:6px 12px 22px !important; }
+  html body bt-attendee-sessions .mat-expansion-panel-header { padding:24px 20px 66px !important; }
+  html body bt-attendee-sessions .mat-expansion-panel-header::after { top:auto; bottom:20px; left:20px; right:auto; }
+  html body bt-attendee-sessions .event-row { grid-template-columns:1fr; grid-template-rows:auto auto auto; }
+  html body bt-attendee-sessions .event-row > .event-detail-block { grid-row:2; grid-column:1; padding:14px 14px 0; }
+  html body bt-attendee-sessions .event-row > .event-action { grid-row:3; grid-column:1; padding:12px 14px 16px; }
+  html body bt-attendee-sessions .event-row::after { grid-row:2/4; }
+  html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008aHEAQ"])::before, html body bt-attendee-sessions .event-row:has([data-testid$="a7Vjy00000008X3EAI"])::before { white-space:normal; font-size:19px; }
+  html body app-checkout:has(bt-sessions) .bottom-checkout-bar::before { display:none; }
+  html body app-checkout mat-step-header .mat-step-text-label::after, html body app-checkout .mat-step-text-label { letter-spacing:.08em; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body bt-attendee-sessions .mat-expansion-panel-header::before, html body bt-attendee-sessions .mat-expansion-panel, html body bt-attendee-sessions .event-action button, html body bt-attendee-sessions .event-image::after { animation:none !important; transition:none !important; }
+}
