@@ -1217,7 +1217,7 @@ html body app-checkout:has(bt-sessions .null-texts):not(:has(bt-sessions .event-
    Adding a sponsor = one line in the REGISTRY at the bottom.
    ===================================================================== */
 html body bt-event-sponsors .bt-card.section.sponsors { padding-bottom:6px; }
-html body bt-event-sponsors .bt-card.section.sponsors > h2.bt-card-header:empty { justify-content:flex-start !important; }
+html body bt-event-sponsors .bt-card.section.sponsors > h2.bt-card-header { justify-content:flex-start !important; }
 html body bt-event-sponsors .bt-card.section.sponsors > h2.bt-card-header:empty::after { content:"Vendors"; }
 
 /* card: banner on top, logo + name + add-on badges below */
