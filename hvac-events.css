@@ -1,11 +1,12 @@
 /* ==========================================================================
-   HVAC Distributors | Blackthorn event site theme  (v5.1: phone header fix, no hero text, slim hero band, featured event slot via featured.css)
+   HVAC Distributors | Blackthorn event site theme  (v6: calendar view via calendar.css, themed filter bar + Filter by menu ready for Location/State keywords)
    Deploy: Salesforce > Event Group "HVAC Events" > Custom CSS Url (public https link to this file)
    Mirrors hvacdist.com/r/airflow-events-beta: navy hero, Oswald headings, banner-topped cards,
    pill buttons. Motion is CSS-only and switches off for prefers-reduced-motion.
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap');
 @import url('featured.css');  /* same commit as this file: every change ships with a new commit hash in the Salesforce Custom CSS Url */
+@import url('calendar.css');  /* v6: calendar view (groupUi=Calendar) */
 
 :root {
   --navy: #004987; --navy-deep: #00305a; --navy-ink: #0b2540; --sky: #8cc3ee;
@@ -216,4 +217,44 @@ main::before { height: 120px !important; padding-top: 0 !important; }
   .appbar .language-text { display: none !important; }
   .appbar bt-search-autocomplete { order: 2; flex: 1 1 100% !important; }
   bt-filter-panel { position: relative !important; top: 0 !important; }
+}
+
+/* ==========================================================================
+   v6: filter bar + "Filter by" menu. Location and State keywords appear here
+   as their own sections, so the menu is built to hold several groups.
+   ========================================================================== */
+.card-filter-panel { padding: 10px 12px !important; }
+bt-filter-panel .filter-panel { align-items: center; gap: 10px; }
+bt-filter-panel .menu-button {
+  height: 40px !important; border-radius: 999px !important; border: 1px solid var(--line) !important; background: #fff !important;
+  color: var(--navy-ink) !important; font: 600 12px/1 Oswald, sans-serif !important; letter-spacing: .1em; text-transform: uppercase;
+  padding: 0 16px !important; transition: border-color .2s, box-shadow .2s, background .2s;
+}
+bt-filter-panel .menu-button:hover { border-color: #b9cce0 !important; background: #f5f9fd !important; }
+bt-filter-panel .menu-button mat-icon, bt-filter-panel .menu-button .material-icons { color: var(--navy) !important; }
+/* "Filter by" is the main control on the page: solid navy pill */
+bt-filter-panel .filter-menu { background: var(--navy) !important; border-color: var(--navy) !important; color: #fff !important; }
+bt-filter-panel .filter-menu:hover { background: var(--navy-deep) !important; box-shadow: 0 8px 18px rgba(0,73,135,.3); }
+bt-filter-panel .filter-menu .filter-menu-label, bt-filter-panel .filter-menu .material-icons, bt-filter-panel .filter-menu mat-icon { color: #fff !important; }
+
+bt-filter-panel .filter-combobox-listbox {
+  min-width: 270px !important; max-height: min(70vh, 520px); overflow-y: auto; margin-top: 8px !important; padding: 6px !important;
+  background: #fff !important; border: 1px solid var(--line) !important; border-radius: 14px !important;
+  box-shadow: 0 18px 40px rgba(0,30,60,.22) !important; animation: heroIn .25s var(--ease) both; z-index: 60 !important;
+}
+bt-filter-panel .filter-menu-header { padding: 12px 12px 6px !important; list-style: none; }
+bt-filter-panel .filter-menu-header h3 { margin: 0 !important; font: 600 11px/1 Oswald, sans-serif !important; letter-spacing: .18em; text-transform: uppercase; color: var(--muted) !important; }
+bt-filter-panel .filter-combobox-divider { height: 1px; margin: 4px 8px !important; background: var(--line); border: 0; list-style: none; }
+bt-filter-panel .filter-combobox-divider:has(+ .filter-combobox-option) { display: none; }   /* keep one rule between groups, not under every heading */
+bt-filter-panel .filter-combobox-option {
+  display: flex !important; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px !important; border-radius: 9px; cursor: pointer;
+  font: 500 14px/1.2 Roboto, sans-serif !important; color: var(--ink) !important; list-style: none; transition: background .15s, color .15s;
+}
+bt-filter-panel .filter-combobox-option mat-icon { width: 18px !important; height: 18px !important; font-size: 18px !important; color: var(--navy) !important; }
+bt-filter-panel .filter-combobox-option:hover, bt-filter-panel .filter-combobox-option:focus-visible { background: #eaf2fa; color: var(--navy) !important; outline: none; }
+bt-filter-panel .filter-combobox-option[aria-selected="true"] { background: var(--navy); color: #fff !important; font-weight: 700 !important; }
+bt-filter-panel .filter-combobox-option[aria-selected="true"] mat-icon { color: #fff !important; }
+@media (max-width: 600px) {
+  bt-filter-panel .filter-combobox-listbox { position: fixed !important; left: 12px !important; right: 12px !important; top: auto !important; bottom: 12px !important; min-width: 0 !important; max-height: 70vh; }
+  bt-filter-panel .menu-button { height: 44px !important; }
 }
