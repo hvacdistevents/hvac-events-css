@@ -281,3 +281,8 @@ html, body { overflow-x: clip !important; }
   bt-filter-panel .filter-combobox-option { min-height: 46px; font-size: 15px !important; }
 }
 @keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* selected option keeps navy even while hovered/focused (touch leaves hover stuck after a tap) */
+bt-filter-panel .filter-combobox-option[aria-selected="true"],
+bt-filter-panel .filter-combobox-option[aria-selected="true"]:hover,
+bt-filter-panel .filter-combobox-option[aria-selected="true"]:focus,
+bt-filter-panel .filter-combobox-option[aria-selected="true"]:focus-visible { background: var(--navy) !important; color: #fff !important; }
